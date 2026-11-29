@@ -1,0 +1,2646 @@
+{
+  "format": 1,
+  "source_commit": "7de5a993fd16e551e84dcee38600c6da60a644d3",
+  "files": {
+    ".gitattributes": {
+      "sha256": "31582b40a155269abbd1bccae711118c21094a1f53358e30848c523dd1cd6210",
+      "size": 85
+    },
+    ".gitignore": {
+      "sha256": "83ff4d7095904daa5f6dbfc690c83e967400cddda9fcaa0d2aab75ebba5a0d3f",
+      "size": 874
+    },
+    ".python-version": {
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "size": 5
+    },
+    "GLOSSARY.md": {
+      "sha256": "c65f95fd9454f6fbd5544c7f354e8f5d79b37bf2200e4e0edb570c29305fe2ba",
+      "size": 3732
+    },
+    "README.md": {
+      "sha256": "cc54a751ccff29b35a5203be4f2017ad7f9c1256a12571fa33744bdcba173edf",
+      "size": 3530
+    },
+    "assets/garden/environment-v1/decor/bench.png": {
+      "sha256": "74c2be06b4f3147cfa7b5faba776fedc13fa88a34350aa19ea8437bf95493c1e",
+      "size": 2121
+    },
+    "assets/garden/environment-v1/decor/fence.png": {
+      "sha256": "5eeadbc96470d45063c1e3960fa91bd5733f0b32f523813799faabbb88d5358c",
+      "size": 621
+    },
+    "assets/garden/environment-v1/decor/lantern.png": {
+      "sha256": "379bd47ba772775d259b8fa4158a5bda89a2e65714b281e1c6bd667fac90bba8",
+      "size": 622
+    },
+    "assets/garden/environment-v1/decor/rock.png": {
+      "sha256": "fe9b455e17f19329e00fb5410c6cb23128924ca97f5907fc979e5dd158789bcb",
+      "size": 546
+    },
+    "assets/garden/environment-v1/icons/fertilizer-32.png": {
+      "sha256": "5feb11ca4847dd32577a14e01a7978aa14aac33e50aaf8849980d9ecc8c8f75f",
+      "size": 355
+    },
+    "assets/garden/environment-v1/icons/fertilizer.png": {
+      "sha256": "087fd3dbb6960baf34f5ffdb61db12794ae8db2101c6955f8d37a832fb140205",
+      "size": 727
+    },
+    "assets/garden/environment-v1/manifest.json": {
+      "sha256": "bda32b05c233905965e8a434aff3e910f4f4f8e4c3c891cae26413c2605f4a95",
+      "size": 35871
+    },
+    "assets/garden/environment-v1/terrain/grass.png": {
+      "sha256": "b05181f5f7b81b332ea78d45888e13343eb6c81cfca9ff3576a26e946bd484a4",
+      "size": 731
+    },
+    "assets/garden/environment-v1/terrain/tilled_soil.png": {
+      "sha256": "a012510c335acddbccf6a400dbdf3bb051b96d16277820292245b9d09adeda02",
+      "size": 832
+    },
+    "assets/garden/environment-v1/terrain/water.png": {
+      "sha256": "5611ad5e0bacd7390db69519b8db06b6ab13140f44237b0debc6cdb5510fb4be",
+      "size": 768
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-01.png": {
+      "sha256": "54475330592f473d2ca4ac1937729e80a72d0bf4ce7ac1330cba704036669c9b",
+      "size": 204
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-02.png": {
+      "sha256": "ee5a2307024a84910927083021ee2aa4eee06ca9bf910ed80da4ce438a3f0df7",
+      "size": 200
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-03.png": {
+      "sha256": "41af04ff6b3420fa0dde3d77ac4ee85dec0a65951cc888877401f729510feb7a",
+      "size": 259
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-04.png": {
+      "sha256": "40ea980814e8a35bfc315cdd7e384e08ba50f98555a2222d00ce2879d7a99a89",
+      "size": 200
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-05.png": {
+      "sha256": "b37217e47145b70a6caf697ff9b992448954c0b8c17a3ed927f37912a80fb3b8",
+      "size": 249
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-06.png": {
+      "sha256": "41f93dfe7ad215c008f739d154910568a9c07d682aac68b282f16c879013e4e6",
+      "size": 233
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-07.png": {
+      "sha256": "c89ef9da6e01c61bef7c810b1aadf4dda45f689305e522b07a7ee1f334dbf58c",
+      "size": 305
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-08.png": {
+      "sha256": "2084376d695f7595f0bda2cabf0c53516a1f7ef8bcebef65e30600f788e18d4c",
+      "size": 195
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-09.png": {
+      "sha256": "3180a65d3bc37854cceca479917b97f04ffc7c7c0ae94925c9feba135405bd8f",
+      "size": 242
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-0a.png": {
+      "sha256": "d8e769d7fd6a0f08b88974a26411fe65b094b480dffebd0614434187eb5dda02",
+      "size": 247
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-0b.png": {
+      "sha256": "381ae2ac9ffb1434f4125025407762c0ed4f43571a53fc943b4190bbfa406d32",
+      "size": 303
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-0c.png": {
+      "sha256": "a592b9ce803e0bbced45358d4806672bf2f92b084635770b263f4db04244c194",
+      "size": 266
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-0d.png": {
+      "sha256": "d33562f82b2bc75144beb26d4d11afbb462d31e4a228177b4c68720995039dfd",
+      "size": 295
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-0e.png": {
+      "sha256": "87f3e66e713241b2f4245a72218de13585a64e9e0671616ca57a65d56798913e",
+      "size": 286
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-0f.png": {
+      "sha256": "29b50a0826ecfaefbacf1734f0d9239a612ca06e30e9064079468edef777ce65",
+      "size": 339
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-corner-0.png": {
+      "sha256": "a754441dc02581cd333c36f58045c247731206b8105c1c689690d8fc97f4168a",
+      "size": 145
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-corner-1.png": {
+      "sha256": "ec752be7461a8feb6785fec5edcedc01df4a3367618d32f0b15fbfd48787bca7",
+      "size": 152
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-corner-2.png": {
+      "sha256": "e2d5649732c2483a1e2cf264b27ab7425eea1329689c99b3e5dba681aac8d30a",
+      "size": 146
+    },
+    "assets/garden/environment-v1/transitions/soil_grass-corner-3.png": {
+      "sha256": "b7e1fa1bd35447682670a67c3858a75572fcb4da959a977615ceeebfc33aac70",
+      "size": 150
+    },
+    "assets/garden/environment-v1/transitions/water_grass-01.png": {
+      "sha256": "2c108ab354421517cfc5882f17fe3e11a7a2c7589db8ab130fe0fd71ce599f82",
+      "size": 281
+    },
+    "assets/garden/environment-v1/transitions/water_grass-02.png": {
+      "sha256": "1f16d5f2a00e46d3554b48d54c9dcef6ed461241c4a07a444ea7860aecf46e82",
+      "size": 276
+    },
+    "assets/garden/environment-v1/transitions/water_grass-03.png": {
+      "sha256": "9dd3604b35ecb059a86e65d9699683d12f2c395cf0a0af63637b77a0a2035efd",
+      "size": 366
+    },
+    "assets/garden/environment-v1/transitions/water_grass-04.png": {
+      "sha256": "f805535b53c9e5e51bd19846fe02d0fbeda84019871079db4047e6fe3066e15c",
+      "size": 269
+    },
+    "assets/garden/environment-v1/transitions/water_grass-05.png": {
+      "sha256": "3ae99a63d02950f0b7b162e4e8d3d542e39d9b79d27a741bc4ad8f79b7ae5237",
+      "size": 369
+    },
+    "assets/garden/environment-v1/transitions/water_grass-06.png": {
+      "sha256": "9e8e2227a4929d6a31dae8f088f4eae57a14444432b720851cebc67294a25821",
+      "size": 352
+    },
+    "assets/garden/environment-v1/transitions/water_grass-07.png": {
+      "sha256": "80b7c80ac470381fc2448303ad7ed4843d5d934ae9c3cf915873964dc7e09971",
+      "size": 444
+    },
+    "assets/garden/environment-v1/transitions/water_grass-08.png": {
+      "sha256": "0260dbc29925fe7ea42bafa01edd396ea336502d50bb91b506093ce170267585",
+      "size": 275
+    },
+    "assets/garden/environment-v1/transitions/water_grass-09.png": {
+      "sha256": "0d77f34af41382917080055c24bb19c842a2b2d377ff853b99b8fa1c18775115",
+      "size": 347
+    },
+    "assets/garden/environment-v1/transitions/water_grass-0a.png": {
+      "sha256": "fa1ab84134cc98bea7ab67d203ccfbc4e3f8115402326dc46c0969c957958a47",
+      "size": 379
+    },
+    "assets/garden/environment-v1/transitions/water_grass-0b.png": {
+      "sha256": "53a6c463cf27359471e7a6c836b9b835611d14cf9b34de55a81b838cf8ca4446",
+      "size": 446
+    },
+    "assets/garden/environment-v1/transitions/water_grass-0c.png": {
+      "sha256": "856eed5f1464101e1f45c044875b2084e95a741820bca68da94ec7f9f3c01680",
+      "size": 378
+    },
+    "assets/garden/environment-v1/transitions/water_grass-0d.png": {
+      "sha256": "54427087ca77210b8ee66a9b4fe15ebb953463f7e9bfc4795ae6e1528b46e2d0",
+      "size": 442
+    },
+    "assets/garden/environment-v1/transitions/water_grass-0e.png": {
+      "sha256": "1b34006b8943342747edade469b302f003cce17c6efe6303b6f99ffb2aa0ed60",
+      "size": 426
+    },
+    "assets/garden/environment-v1/transitions/water_grass-0f.png": {
+      "sha256": "c323f858be1a171e203c871d4c12c32fac368f7211e979df10d67b4167918c33",
+      "size": 485
+    },
+    "assets/garden/environment-v1/transitions/water_grass-corner-0.png": {
+      "sha256": "cf9b3fb809b2368c519e46a9c9f2964a90dee256b869573f0279625a317cf425",
+      "size": 203
+    },
+    "assets/garden/environment-v1/transitions/water_grass-corner-1.png": {
+      "sha256": "0f409313dd992e2fcfa6ccc76b6567215ef9e93174036da4ff685b2748996e87",
+      "size": 197
+    },
+    "assets/garden/environment-v1/transitions/water_grass-corner-2.png": {
+      "sha256": "f02f8969fec75c9e907c57f9afc49c8f667ad25db2dd1bcf160496e1832b325c",
+      "size": 199
+    },
+    "assets/garden/environment-v1/transitions/water_grass-corner-3.png": {
+      "sha256": "ae3999417da2e9ce25d234c80078e79bdd0f74be81c2e2f553c391ff7e96f963",
+      "size": 203
+    },
+    "assets/garden/environment-v1/transitions/water_soil-01.png": {
+      "sha256": "e4b3c3b4aa03c622952f6e0e504b624673f8c01f972a3483d08445e8dd92e9a2",
+      "size": 279
+    },
+    "assets/garden/environment-v1/transitions/water_soil-02.png": {
+      "sha256": "545c0e2ad673c1d035f0635dee2dcce68540f8e28abf7374d0bd77ddecff9382",
+      "size": 279
+    },
+    "assets/garden/environment-v1/transitions/water_soil-03.png": {
+      "sha256": "93eaeb8d73c10bfadeb5b4087e4ad845087d350bfb6c9a14f184638ec8accc73",
+      "size": 372
+    },
+    "assets/garden/environment-v1/transitions/water_soil-04.png": {
+      "sha256": "72bb0af1d799678245edc1be6f69dd06aba3711ac9ebe1e07027de6c4b4c14bb",
+      "size": 275
+    },
+    "assets/garden/environment-v1/transitions/water_soil-05.png": {
+      "sha256": "5f2d07925af7fca8114773d2196b75ac346592aa72762a64398959fdabc60956",
+      "size": 374
+    },
+    "assets/garden/environment-v1/transitions/water_soil-06.png": {
+      "sha256": "db542845633dba8e96e9c413ce78da4e494cc4f54070a5f20715ba84fb4b4af5",
+      "size": 363
+    },
+    "assets/garden/environment-v1/transitions/water_soil-07.png": {
+      "sha256": "d37747b3f59523b2c6a2a5629db5eb29d04fa488ccca1d2b65ef77a8530e6f67",
+      "size": 447
+    },
+    "assets/garden/environment-v1/transitions/water_soil-08.png": {
+      "sha256": "9e4d0287032ea1ca4eebea1689a5b1cfc42d5ed2074954a08546867d95e8f1d3",
+      "size": 278
+    },
+    "assets/garden/environment-v1/transitions/water_soil-09.png": {
+      "sha256": "d1eae0a6f961ac73778f9d36d741f391f3f135b89c33ca20ca147c05fd7f2aab",
+      "size": 355
+    },
+    "assets/garden/environment-v1/transitions/water_soil-0a.png": {
+      "sha256": "0f4b44e9b1abfb5d30acaa3b229a6767a408f5204359fe59f18a9f71ebb15346",
+      "size": 389
+    },
+    "assets/garden/environment-v1/transitions/water_soil-0b.png": {
+      "sha256": "049f3e79387b7763591a8bf5204d5d1b543e8433b0fa3959219efe13e1184426",
+      "size": 449
+    },
+    "assets/garden/environment-v1/transitions/water_soil-0c.png": {
+      "sha256": "be3557b17c2549b048cee49f1918196c575a45ccc5640023e213d888245ad7e2",
+      "size": 379
+    },
+    "assets/garden/environment-v1/transitions/water_soil-0d.png": {
+      "sha256": "942ffdbf9c996d7cb8d0752c352e6e26c6f0c641b0f8ec60ebd4146bf4576cad",
+      "size": 453
+    },
+    "assets/garden/environment-v1/transitions/water_soil-0e.png": {
+      "sha256": "a87e2e9affac2f7e0ae79cb70a253a714f5dc26f4515253c660e9fb79bcdea34",
+      "size": 461
+    },
+    "assets/garden/environment-v1/transitions/water_soil-0f.png": {
+      "sha256": "a0a0620a79a24ae52b66c6eaaac46a800da77f112bc043b6ca2902d6e990b8dd",
+      "size": 510
+    },
+    "assets/garden/environment-v1/transitions/water_soil-corner-0.png": {
+      "sha256": "602f684c4cadb10f4c009581486ebc61823635b3c3f2e40e8f86a098711abd44",
+      "size": 203
+    },
+    "assets/garden/environment-v1/transitions/water_soil-corner-1.png": {
+      "sha256": "10a7ed53460e0db58ac33e164ef3db7edf8b1914b782cb91c51e47870ce4a9b3",
+      "size": 193
+    },
+    "assets/garden/environment-v1/transitions/water_soil-corner-2.png": {
+      "sha256": "6ae5c055e60c6d2142b39d3cfb00b94f51f340c51cf1191be6ccd217e00d7ff4",
+      "size": 193
+    },
+    "assets/garden/environment-v1/transitions/water_soil-corner-3.png": {
+      "sha256": "3c37b1cb6d420daf50457542dba5b24bda4debdbc91ec54702e3564d3a664a09",
+      "size": 199
+    },
+    "assets/garden/plants-v1/manifest.json": {
+      "sha256": "f53fd56dbaa52da173f05709b2d95dd36400285ec9359f3bd9fcbf638cb628e4",
+      "size": 39740
+    },
+    "assets/garden/plants-v1/sprites/carrot_01.png": {
+      "sha256": "1b510ed6a67174d54fe2e482b4b846b412c829f88ac7d5c23f24ff5673a09fe5",
+      "size": 229
+    },
+    "assets/garden/plants-v1/sprites/carrot_02.png": {
+      "sha256": "622e36e863e1926c859451e417e48a2cec9aba958ef1967f9242a469649d729d",
+      "size": 375
+    },
+    "assets/garden/plants-v1/sprites/carrot_03.png": {
+      "sha256": "bddea7ebe9735ddf10530dc2dcfb459b549b2af0eb79af13495caa05106a6306",
+      "size": 483
+    },
+    "assets/garden/plants-v1/sprites/carrot_04.png": {
+      "sha256": "08c026ecec4b5c1343a2c405cb571252d54dd3d7d35a516cde9f4103d7be49b4",
+      "size": 672
+    },
+    "assets/garden/plants-v1/sprites/daisy_01.png": {
+      "sha256": "bb02112cc83b6b2cbf340b3c75648f068dc05adb0b2b6b964ab26493bb5df618",
+      "size": 244
+    },
+    "assets/garden/plants-v1/sprites/daisy_02.png": {
+      "sha256": "23be7f92a33eecaa4d5285ebf51a5fa0d9b95e2db403a39ec615b7a438f919df",
+      "size": 352
+    },
+    "assets/garden/plants-v1/sprites/daisy_03.png": {
+      "sha256": "74ae73d1ffb932b9dcb84f116d10df8b6b5b502ccfa05d67d1dc54208b7c1a09",
+      "size": 460
+    },
+    "assets/garden/plants-v1/sprites/daisy_04.png": {
+      "sha256": "f0ea36670a7e93e6a0c0ab30aa257040dde3716b8dcffdf623a0df0557bb624a",
+      "size": 509
+    },
+    "assets/garden/plants-v1/sprites/fern_01.png": {
+      "sha256": "862a2e7c1ad3a12ad87e208ce4836ec8258795d3b918917cb7702183f1cd86e4",
+      "size": 244
+    },
+    "assets/garden/plants-v1/sprites/fern_02.png": {
+      "sha256": "d941c976bef4c2731cf56e7c269b2eda442acf1582d11ee9c79beba9f900a8d2",
+      "size": 336
+    },
+    "assets/garden/plants-v1/sprites/fern_03.png": {
+      "sha256": "4379616f4b12c14084505981577bb5dbd3e83b6e7adc1211bc206d3c40b47012",
+      "size": 511
+    },
+    "assets/garden/plants-v1/sprites/fern_04.png": {
+      "sha256": "fe78a50bb0f172bafa2eceb44d9d56ecb216d5322c586ad1fc8d9d08968a16a4",
+      "size": 856
+    },
+    "assets/garden/plants-v1/sprites/grass.png": {
+      "sha256": "b05181f5f7b81b332ea78d45888e13343eb6c81cfca9ff3576a26e946bd484a4",
+      "size": 731
+    },
+    "assets/garden/plants-v1/sprites/oak_01.png": {
+      "sha256": "910a45b445cad779c713db706ed575342e1e35b048a8358f35107cffcb21384d",
+      "size": 303
+    },
+    "assets/garden/plants-v1/sprites/oak_02.png": {
+      "sha256": "a9654e50e49459bccc43dac7bd8bf9af8eb60391a6d36ef64abf9f683c850d28",
+      "size": 536
+    },
+    "assets/garden/plants-v1/sprites/oak_03.png": {
+      "sha256": "6912b772e13dd241718ab04f3f1f67df23b4318f033ef80e5a228b69d0e762dd",
+      "size": 1679
+    },
+    "assets/garden/plants-v1/sprites/oak_04.png": {
+      "sha256": "75c373037a1efb8ac5b34a4f56573b58a486ed8bada40602ebe5e1943c0d46a0",
+      "size": 4048
+    },
+    "assets/garden/plants-v1/sprites/poppy_01.png": {
+      "sha256": "89d5111b72456a37938c6f987f57cfd8a71677274b0679cbe38aacbc81453d89",
+      "size": 241
+    },
+    "assets/garden/plants-v1/sprites/poppy_02.png": {
+      "sha256": "08049f508ee81a241f8ef37b7fddbb19d6ef3b409ba9a8a4f5a7f1b54521a199",
+      "size": 302
+    },
+    "assets/garden/plants-v1/sprites/poppy_03.png": {
+      "sha256": "1c29f025e9c97f736ad995a95ddd4d7bfb9a70f2c15c970d6dd3c9f04ef3818f",
+      "size": 519
+    },
+    "assets/garden/plants-v1/sprites/poppy_04.png": {
+      "sha256": "ff9d2b91c7a4f32deecb5032755058bb4412985319b3529752d0e23a3d49d4a8",
+      "size": 639
+    },
+    "assets/garden/plants-v1/sprites/pumpkin_01.png": {
+      "sha256": "2c9709f15e241bef123e846a35a157ff3c2be05f49c2666bdfe5f577a8b5c612",
+      "size": 246
+    },
+    "assets/garden/plants-v1/sprites/pumpkin_02.png": {
+      "sha256": "03d77cea55e64950440181b8d57f99240842cfe4fc36e7597937b965b126c9c6",
+      "size": 340
+    },
+    "assets/garden/plants-v1/sprites/pumpkin_03.png": {
+      "sha256": "1838eaee5a7edd668ced003796e86a0416df13150a3a8a1498556f1f6de03626",
+      "size": 549
+    },
+    "assets/garden/plants-v1/sprites/pumpkin_04.png": {
+      "sha256": "c7097d6f31806d04891a2c2cdb8efc03959ea393fe0df5080e5cc9e7a1a39170",
+      "size": 677
+    },
+    "assets/garden/plants-v1/sprites/sakura_01.png": {
+      "sha256": "7d4a729cd3d4b78bf9d829a543ed88114f9c38fd63504441c5c62d71a2ffee62",
+      "size": 285
+    },
+    "assets/garden/plants-v1/sprites/sakura_02.png": {
+      "sha256": "2d1fd9b72abc3c3a3cbd7a84bcddceee3da140e720be3d5322544ea52210ed34",
+      "size": 562
+    },
+    "assets/garden/plants-v1/sprites/sakura_03.png": {
+      "sha256": "5242a5c74bf99884420173834d0c49f3eec94b47c9035c6f5f6054bb53087dba",
+      "size": 1893
+    },
+    "assets/garden/plants-v1/sprites/sakura_04.png": {
+      "sha256": "32a29ed599c68fd822e309d481726c84ed1a9bb3ab0c8e2c18ce82eba11d0ab9",
+      "size": 4655
+    },
+    "assets/garden/plants-v1/sprites/water_lily_01.png": {
+      "sha256": "8f688b51326b6d38af377a3db0633d31955080fe66edc4b1c862e9bd8e6e4de3",
+      "size": 243
+    },
+    "assets/garden/plants-v1/sprites/water_lily_02.png": {
+      "sha256": "33c0e83161b90bc6eb1d58392f3ec68454266c55ac7aea8cd5f584ef2d2afb86",
+      "size": 318
+    },
+    "assets/garden/plants-v1/sprites/water_lily_03.png": {
+      "sha256": "0539c83b2f43c941fc28b69e0419a2ed3a0eec546d11ed6f8463a4eb92064ebe",
+      "size": 402
+    },
+    "assets/garden/plants-v1/sprites/water_lily_04.png": {
+      "sha256": "3d377f33274f29899f185efdbd9acad942cda716dd0055cecab3abee3df4546c",
+      "size": 809
+    },
+    "assets/pets/cat.jpg": {
+      "sha256": "b7c4cc2ddd4bbaad0a96de2cb11b19f61c2a4b4de1315852576edd93540c4df7",
+      "size": 21011
+    },
+    "assets/pets/dog.jpg": {
+      "sha256": "002d86c7eba4c2739e6c65ed27126dec5d77100b5999e8cbea5c942836999bec",
+      "size": 28220
+    },
+    "assets/pets/dragon.jpg": {
+      "sha256": "08dc679282ac3759aa0de1247bef57c8c936dc68c3f843b075c31d4ee3b5ec40",
+      "size": 23402
+    },
+    "assets/ritm-jack-russell/frames/focus_end/001.png": {
+      "sha256": "49ec8fc9d7e223c5092a7eef8ec98f602224269dd49d1a8c8ff169310fe3b8eb",
+      "size": 155191
+    },
+    "assets/ritm-jack-russell/frames/focus_end/002.png": {
+      "sha256": "020e9ddf86923e667d913aa4a08f4b051de35ad2be5177ebe6803571134f32d9",
+      "size": 146942
+    },
+    "assets/ritm-jack-russell/frames/focus_end/003.png": {
+      "sha256": "35f40e5e35420c87631488c3391b3cdb780aa8eff5d5c4b475cf5416ce80215b",
+      "size": 152535
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/001.png": {
+      "sha256": "49ec8fc9d7e223c5092a7eef8ec98f602224269dd49d1a8c8ff169310fe3b8eb",
+      "size": 155191
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/002.png": {
+      "sha256": "5d52d895cea9cefc40c94542098982bb4b686a81965fd1b660c538222b5d3379",
+      "size": 153782
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/003.png": {
+      "sha256": "6cb187738c951e03e7da54a968a717a1fc30c486fdf5f84322eedda181adefaa",
+      "size": 152157
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/004.png": {
+      "sha256": "b1c766d8eb85dbfd1dd410fc38e963bb9e509d357ad883f0389b73b0b7214875",
+      "size": 153548
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/005.png": {
+      "sha256": "6c9638922a435f0f6ca07c64bf34c47448c4ec5ce7754a1f69b46544e2ee2fee",
+      "size": 155076
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/006.png": {
+      "sha256": "e6e78327e64b92ca7fc4e0d694aa86607146df38ab5076c66e8d97ffd8f5956f",
+      "size": 153858
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/007.png": {
+      "sha256": "d86025ec32ae18bfe6559b03dfe2736c6826017444f810500163906c39886117",
+      "size": 152146
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/008.png": {
+      "sha256": "28340d6a2c69f6787d0aa6edb894240867f33c32646804ddf2a6743804ec9a7f",
+      "size": 153288
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/009.png": {
+      "sha256": "5127f4a295a128fd826bb85833973f963762d2bc4c33dc346719c68fbf8e1f31",
+      "size": 155076
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/010.png": {
+      "sha256": "acfdd9cb443ebd7a46148d2860efd78639556055b76878e0c76d53ff80a1035a",
+      "size": 154018
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/011.png": {
+      "sha256": "4761afdc23c1538eb21a27b000f2738b95f93d83a133a392802fa9ccd18bcee2",
+      "size": 152287
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/012.png": {
+      "sha256": "e2b92080b5b40bf31f903f616f19ceaab1434787f03455e6ccef01e18fa42a5f",
+      "size": 153119
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/013.png": {
+      "sha256": "8a47927db8c56462b4ac090a4f123f17f2e5cdd8447ee14137c19a05d1d7f424",
+      "size": 155261
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/014.png": {
+      "sha256": "90a7e64492948574d9a31f0bcb62f42c5135bd69a217e8ff4a2bfac8dd6b2cdb",
+      "size": 154356
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/015.png": {
+      "sha256": "bdd99d41eaf762464eaf2c71c263ac962b6e010372cd27df251b7f76859b929e",
+      "size": 152300
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/016.png": {
+      "sha256": "a976a5e1be20e048e2024722e1788c191538591100d65952434ca0a20311da22",
+      "size": 153104
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/017.png": {
+      "sha256": "bbc3d30a185bf73536f377835fbbd918c469d6f6a6f3d5889102dbf4f1f253ed",
+      "size": 155043
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/018.png": {
+      "sha256": "ba94dd9e96579839ca16d09cbc67612ccff6ca38ea3052aac7fff4fdac39a546",
+      "size": 154589
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/019.png": {
+      "sha256": "c41c9bb80d168fc6643e7861cbfeeb937edce5874c7ebf9ce41d21329775fc1e",
+      "size": 152301
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/020.png": {
+      "sha256": "194003a2a0c0c4cd5e721c58c04f39fe3a51082f1e21e0cbb8e9cd9b43ee7e3c",
+      "size": 152817
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/021.png": {
+      "sha256": "27582bb6e031a65fb322d9105a5ed202f1efec8cf567819d087ea89a07ea7334",
+      "size": 154981
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/022.png": {
+      "sha256": "d752d7c77e998aebaed5a78a65c884c1f0c4c43304242c082897a77b3ba63b36",
+      "size": 154764
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/023.png": {
+      "sha256": "6797738e845e24dfc66af046a395583986f1f1c758ea2326b0e5865451e3be9d",
+      "size": 152652
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/024.png": {
+      "sha256": "94f7a9b8d1fbee8ba60833da7679e2374d8906b9264e14358ec366dc4a2b4598",
+      "size": 152732
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/025.png": {
+      "sha256": "e9cb25475f1e0fa71c2ee993282749834251a9e910e190b00120d52d18bf1687",
+      "size": 154842
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/026.png": {
+      "sha256": "4e484bd84ddf92f0cc3d0edc2a7aca0a96f506725bb987ea066a42b897b35c29",
+      "size": 154859
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/027.png": {
+      "sha256": "4e70ffe70eeff57b34a3e84a146e53f7b4eee7c3fe551e665c5fdaf421df1ca4",
+      "size": 152699
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/028.png": {
+      "sha256": "4751902a2846240d787cf22e225044787eef38ee4a37edb228ed4931a49449a8",
+      "size": 152518
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/029.png": {
+      "sha256": "6c0a0adc4daf811d4c96bdb54246f9e96631b9ab57bbf8544f4026b67028ddcb",
+      "size": 154581
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/030.png": {
+      "sha256": "3934fbd0e0a43879c0bcfc3062c0555dd31b704fecd26785692b434740ddaf0a",
+      "size": 154805
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/031.png": {
+      "sha256": "e8e5c6458486fffb2778b622e9960182d4ad5ec202910f454b6badfb2a29eb54",
+      "size": 152749
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/032.png": {
+      "sha256": "7c4129b33410d37a97cc5bc13741f18ff8d6b93fa4b526df4b7e7cf231d739c7",
+      "size": 152245
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/033.png": {
+      "sha256": "2b4475961079a689292646a7cbc471b7e0885d83efa8e12360989ff7928d9822",
+      "size": 154423
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/034.png": {
+      "sha256": "3a323456cf3dc07976f770e557caf9f6fcaaec5a30a51b5aad42152baafe8226",
+      "size": 154848
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/035.png": {
+      "sha256": "51836ab832181ded5fe7809001117e8de2153f974f05657737b5f3c12d46099a",
+      "size": 152987
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/036.png": {
+      "sha256": "93823c0af1dbd663ff7be9c0039842cf5c0760538581cadd06e6ac7b8a3bbd14",
+      "size": 152274
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/037.png": {
+      "sha256": "59caa331ee178db4fdc31fa353fafee7ceaec901471214ea80be72ef3ff2926c",
+      "size": 154144
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/038.png": {
+      "sha256": "e95255535f289e666dbfd70dd097ee11e7e68048f8ad9cbf4a5979bc951fa661",
+      "size": 155132
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/039.png": {
+      "sha256": "ebf00925632eb803d4bb4854c81c5bea58f0dde5876930d9454aeba057b941e3",
+      "size": 153154
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/040.png": {
+      "sha256": "dc12c527bbfe05a8d18b42a44aab7d3fe71c4bbee812346aed757a83af45c6f5",
+      "size": 152266
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/041.png": {
+      "sha256": "9a3f75635bdcd72ed85a44c82544d3942a95582fe71556cc1d5091c80e9c7311",
+      "size": 154170
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/042.png": {
+      "sha256": "ad8d08c6ac5661ace4606e5ae5455400aec621922c65f2aa2da9eeb624e410cd",
+      "size": 155134
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/043.png": {
+      "sha256": "b69b761272441fc30db8b5978fae2cb495fd2385654517a9292866be30b9dd40",
+      "size": 153450
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/044.png": {
+      "sha256": "1f115809930d8825fc3193c75c8290a2216b1aaf7acea1f6f5ee22a6525111a2",
+      "size": 152241
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/045.png": {
+      "sha256": "2ef7290169d31a916642a860bf294296e36e175291d5e41f9fb06a2d35b932b7",
+      "size": 153985
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/046.png": {
+      "sha256": "ad5bc089a32ec24cab5180e8655d17f2051d069de3584ce383ce99b07d39d306",
+      "size": 155233
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/047.png": {
+      "sha256": "3dd0fa1cc9157d11d80a0189a6f74a803f7f6c1232b532a4d9d0c0cb1edd50a3",
+      "size": 153695
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/048.png": {
+      "sha256": "14f733238517d36c183a3eefcc5bdc345d75b21146b42447c6fe9f14301ef7d3",
+      "size": 152166
+    },
+    "assets/ritm-jack-russell/frames/focus_loop/049.png": {
+      "sha256": "4873eb77d140f8e3a3f9c643f2aaa5e51bdeb25ec875a94c634f4e2faa840d78",
+      "size": 153889
+    },
+    "assets/ritm-jack-russell/frames/focus_start/001.png": {
+      "sha256": "35f40e5e35420c87631488c3391b3cdb780aa8eff5d5c4b475cf5416ce80215b",
+      "size": 152535
+    },
+    "assets/ritm-jack-russell/frames/focus_start/002.png": {
+      "sha256": "020e9ddf86923e667d913aa4a08f4b051de35ad2be5177ebe6803571134f32d9",
+      "size": 146942
+    },
+    "assets/ritm-jack-russell/frames/focus_start/003.png": {
+      "sha256": "49ec8fc9d7e223c5092a7eef8ec98f602224269dd49d1a8c8ff169310fe3b8eb",
+      "size": 155191
+    },
+    "assets/ritm-jack-russell/frames/happy/001.png": {
+      "sha256": "35f40e5e35420c87631488c3391b3cdb780aa8eff5d5c4b475cf5416ce80215b",
+      "size": 152535
+    },
+    "assets/ritm-jack-russell/frames/happy/002.png": {
+      "sha256": "020e9ddf86923e667d913aa4a08f4b051de35ad2be5177ebe6803571134f32d9",
+      "size": 146942
+    },
+    "assets/ritm-jack-russell/frames/happy/003.png": {
+      "sha256": "e47e703aec3bf24851bcf2d5a8a4b265055a3c537fb7c2f94d15d9ac5c7914f3",
+      "size": 152943
+    },
+    "assets/ritm-jack-russell/frames/happy/004.png": {
+      "sha256": "ae21936f2c64ad1166a09077a037dab59798adc4bad5789e70719f40b59e9b65",
+      "size": 152916
+    },
+    "assets/ritm-jack-russell/frames/happy/005.png": {
+      "sha256": "121821b16674046f0dca425a4cc31c48892a892c7ca5d8abedd8d6fa0a834d52",
+      "size": 152811
+    },
+    "assets/ritm-jack-russell/frames/happy/006.png": {
+      "sha256": "8460fe253aef99cd9a5aadce9a5fdb41b3c2bdad16ea4a5f695f83a288f00294",
+      "size": 152795
+    },
+    "assets/ritm-jack-russell/frames/happy/007.png": {
+      "sha256": "c1b7838db74b5be87518b3e38bbd9c2460f62b79005f4475254e5df9eaaf011b",
+      "size": 152625
+    },
+    "assets/ritm-jack-russell/frames/happy/008.png": {
+      "sha256": "ca59e10c672cb8857d221d41699a4da1099181dac3eb8367c0e5fc6b3beb9856",
+      "size": 152638
+    },
+    "assets/ritm-jack-russell/frames/happy/009.png": {
+      "sha256": "5699f54654c28250997d22b662cb0caf7aabf6ef247ff53b19737f0bc859ab32",
+      "size": 152616
+    },
+    "assets/ritm-jack-russell/frames/happy/010.png": {
+      "sha256": "b8f5bb932abc21ff2b56a925824bd43f40d0b6bf58dfc05d5a01a44b0fd63eab",
+      "size": 152751
+    },
+    "assets/ritm-jack-russell/frames/happy/011.png": {
+      "sha256": "130c103e09ca9d4af2cc716c24b968fb583f28cbfba5d858c6dbf783393867cb",
+      "size": 152729
+    },
+    "assets/ritm-jack-russell/frames/happy/012.png": {
+      "sha256": "a78a3cb168c702456e7276b137de4ba66bd99537ce34b73aa8d8bf18ae31eee6",
+      "size": 153047
+    },
+    "assets/ritm-jack-russell/frames/happy/013.png": {
+      "sha256": "6f291e053a7b15747e9ac1679de459b0dbf2ba86e6ae8c9bdbc59a8c46d59ef5",
+      "size": 152924
+    },
+    "assets/ritm-jack-russell/frames/happy/014.png": {
+      "sha256": "9d5dc5fe37f989e7505c40d243c151f8b0904ca678b6fdf38092089d8caa1d5b",
+      "size": 152906
+    },
+    "assets/ritm-jack-russell/frames/happy/015.png": {
+      "sha256": "2c1e8c0a243655ab9afdd26f3a8aebd0cef11f89cc4b5f921594f57497fb9108",
+      "size": 152678
+    },
+    "assets/ritm-jack-russell/frames/happy/016.png": {
+      "sha256": "16231c710af3605de14941b06bd963f7ef519339aff9dfe348e44d256e436fc1",
+      "size": 152588
+    },
+    "assets/ritm-jack-russell/frames/happy/017.png": {
+      "sha256": "c676d4a534f62446c431003698d58cfa31ab4298d49c5ce89bf3f75f26a1c589",
+      "size": 152728
+    },
+    "assets/ritm-jack-russell/frames/happy/018.png": {
+      "sha256": "c1b7838db74b5be87518b3e38bbd9c2460f62b79005f4475254e5df9eaaf011b",
+      "size": 152625
+    },
+    "assets/ritm-jack-russell/frames/happy/019.png": {
+      "sha256": "b67742772e6625f41ee7ab8763c698285df199e152729045341336a54d7b9dd0",
+      "size": 152719
+    },
+    "assets/ritm-jack-russell/frames/happy/020.png": {
+      "sha256": "121821b16674046f0dca425a4cc31c48892a892c7ca5d8abedd8d6fa0a834d52",
+      "size": 152811
+    },
+    "assets/ritm-jack-russell/frames/happy/021.png": {
+      "sha256": "5a19d36df9b20f9bf3588bf6d2fa896e4da496e5c5b203672845cddb58a2fcde",
+      "size": 152758
+    },
+    "assets/ritm-jack-russell/frames/happy/022.png": {
+      "sha256": "b2cabcfe901839227441eeddad3f5eef4314f0c702ed118630d3a4ece3b8251a",
+      "size": 152901
+    },
+    "assets/ritm-jack-russell/frames/happy/023.png": {
+      "sha256": "a78a3cb168c702456e7276b137de4ba66bd99537ce34b73aa8d8bf18ae31eee6",
+      "size": 153047
+    },
+    "assets/ritm-jack-russell/frames/happy/024.png": {
+      "sha256": "a7e81d2356cfe7ae51979e85cd0552c44b5ded7ff5caffe9452dc74a4eefffde",
+      "size": 152788
+    },
+    "assets/ritm-jack-russell/frames/happy/025.png": {
+      "sha256": "57d83fb4654ea20602a371ec9922f356c4cb85529a91e30c46a606772d66332d",
+      "size": 152789
+    },
+    "assets/ritm-jack-russell/frames/happy/026.png": {
+      "sha256": "8b0539b8f79f3cd9a7fd03dd446fa1c3354dba15b6f2b9f2259ce70ae9c257b4",
+      "size": 152820
+    },
+    "assets/ritm-jack-russell/frames/happy/027.png": {
+      "sha256": "ab2c82e6beac45489c28e01f54e0963cd96e2f9fc91cf4e9d169b4034dde1ffc",
+      "size": 152653
+    },
+    "assets/ritm-jack-russell/frames/happy/028.png": {
+      "sha256": "576e92d056dab6d85ab99844bf8dd1462456e0f18d27e08be90e324ff780a8cc",
+      "size": 152709
+    },
+    "assets/ritm-jack-russell/frames/happy/029.png": {
+      "sha256": "8460fe253aef99cd9a5aadce9a5fdb41b3c2bdad16ea4a5f695f83a288f00294",
+      "size": 152795
+    },
+    "assets/ritm-jack-russell/frames/happy/030.png": {
+      "sha256": "761562db594bfacb211b791cd6b8906c1c18299adcc752da3bf6eefa14a52701",
+      "size": 152837
+    },
+    "assets/ritm-jack-russell/frames/happy/031.png": {
+      "sha256": "725a6318ea318d4c9ce11453287bd3d625fb7258595139f77f279d5160689495",
+      "size": 152840
+    },
+    "assets/ritm-jack-russell/frames/happy/032.png": {
+      "sha256": "f129ab58fe6f21d0780ad620c08e4c188940b98c61c9f8e543ee6e212afa1c88",
+      "size": 152749
+    },
+    "assets/ritm-jack-russell/frames/happy/033.png": {
+      "sha256": "856b5d55110f2b1d2b6fd65675754eca6ed8faf652fcecb3057883827a3642a1",
+      "size": 152997
+    },
+    "assets/ritm-jack-russell/frames/happy/034.png": {
+      "sha256": "6f291e053a7b15747e9ac1679de459b0dbf2ba86e6ae8c9bdbc59a8c46d59ef5",
+      "size": 152924
+    },
+    "assets/ritm-jack-russell/frames/happy/035.png": {
+      "sha256": "856b5d55110f2b1d2b6fd65675754eca6ed8faf652fcecb3057883827a3642a1",
+      "size": 152997
+    },
+    "assets/ritm-jack-russell/frames/happy/036.png": {
+      "sha256": "05ea72faaa0adf226545cd080355481ec8fc25965fb595b194d0b9fdb394892f",
+      "size": 152858
+    },
+    "assets/ritm-jack-russell/frames/happy/037.png": {
+      "sha256": "407ccdb5b60e8cb6a0aa73a09bb392ed412f5ca94168619b487d0dae4b4d8384",
+      "size": 152779
+    },
+    "assets/ritm-jack-russell/frames/happy/038.png": {
+      "sha256": "761562db594bfacb211b791cd6b8906c1c18299adcc752da3bf6eefa14a52701",
+      "size": 152837
+    },
+    "assets/ritm-jack-russell/frames/happy/039.png": {
+      "sha256": "8460fe253aef99cd9a5aadce9a5fdb41b3c2bdad16ea4a5f695f83a288f00294",
+      "size": 152795
+    },
+    "assets/ritm-jack-russell/frames/happy/040.png": {
+      "sha256": "9a73f84b66c46111068ac0c42750a04d1c8082b8935be438db2e9fb9f50e69e5",
+      "size": 152786
+    },
+    "assets/ritm-jack-russell/frames/happy/041.png": {
+      "sha256": "d99d68ec37abbf94f81c6c14231e87374e081cdb7f01b8ce9e4c1508e1aba01d",
+      "size": 152913
+    },
+    "assets/ritm-jack-russell/frames/happy/042.png": {
+      "sha256": "394ac39f027209b31bb4da00a63fd9f4a7ea713db3acfa64aafca1d39d6eb5bd",
+      "size": 152890
+    },
+    "assets/ritm-jack-russell/frames/happy/043.png": {
+      "sha256": "e47e703aec3bf24851bcf2d5a8a4b265055a3c537fb7c2f94d15d9ac5c7914f3",
+      "size": 152943
+    },
+    "assets/ritm-jack-russell/frames/happy/044.png": {
+      "sha256": "394ac39f027209b31bb4da00a63fd9f4a7ea713db3acfa64aafca1d39d6eb5bd",
+      "size": 152890
+    },
+    "assets/ritm-jack-russell/frames/happy/045.png": {
+      "sha256": "4646be57fd2d2f48d397584a2a1c6155de5bef2807bf405f6d9e4830ef04f253",
+      "size": 152947
+    },
+    "assets/ritm-jack-russell/frames/happy/046.png": {
+      "sha256": "a94968ecd51c6f8359629684b748db544df259d883f90bd5a0dc62d4040a2d11",
+      "size": 152809
+    },
+    "assets/ritm-jack-russell/frames/happy/047.png": {
+      "sha256": "5a19d36df9b20f9bf3588bf6d2fa896e4da496e5c5b203672845cddb58a2fcde",
+      "size": 152758
+    },
+    "assets/ritm-jack-russell/frames/happy/048.png": {
+      "sha256": "a94968ecd51c6f8359629684b748db544df259d883f90bd5a0dc62d4040a2d11",
+      "size": 152809
+    },
+    "assets/ritm-jack-russell/frames/idle_1/001.png": {
+      "sha256": "35f40e5e35420c87631488c3391b3cdb780aa8eff5d5c4b475cf5416ce80215b",
+      "size": 152535
+    },
+    "assets/ritm-jack-russell/frames/idle_1/002.png": {
+      "sha256": "88042639843098a25159179f9a53eed25c59ec00ccce39f1badf7eccfb5845c2",
+      "size": 152275
+    },
+    "assets/ritm-jack-russell/frames/idle_1/003.png": {
+      "sha256": "35f40e5e35420c87631488c3391b3cdb780aa8eff5d5c4b475cf5416ce80215b",
+      "size": 152535
+    },
+    "assets/ritm-jack-russell/frames/idle_1_to_2/001.png": {
+      "sha256": "35f40e5e35420c87631488c3391b3cdb780aa8eff5d5c4b475cf5416ce80215b",
+      "size": 152535
+    },
+    "assets/ritm-jack-russell/frames/idle_1_to_2/002.png": {
+      "sha256": "020e9ddf86923e667d913aa4a08f4b051de35ad2be5177ebe6803571134f32d9",
+      "size": 146942
+    },
+    "assets/ritm-jack-russell/frames/idle_1_to_2/003.png": {
+      "sha256": "1c68f7a7a5d637f667979119a1f13f7b673a84727c3728c99b02548b823bc4f5",
+      "size": 174886
+    },
+    "assets/ritm-jack-russell/frames/idle_1_to_2/004.png": {
+      "sha256": "d9bd3b89597bcc3f2bcf008f7eb5b93b583fdfab6927f8dfa4f94197fa0d70ba",
+      "size": 166752
+    },
+    "assets/ritm-jack-russell/frames/idle_2/001.png": {
+      "sha256": "d9bd3b89597bcc3f2bcf008f7eb5b93b583fdfab6927f8dfa4f94197fa0d70ba",
+      "size": 166752
+    },
+    "assets/ritm-jack-russell/frames/idle_2/002.png": {
+      "sha256": "f3c5cd414f40ed994b9d85b51e87cba75cf681a9618d1fe58ed035c0c28e8006",
+      "size": 166765
+    },
+    "assets/ritm-jack-russell/frames/idle_2/003.png": {
+      "sha256": "d9bd3b89597bcc3f2bcf008f7eb5b93b583fdfab6927f8dfa4f94197fa0d70ba",
+      "size": 166752
+    },
+    "assets/ritm-jack-russell/frames/idle_2_to_1/001.png": {
+      "sha256": "d9bd3b89597bcc3f2bcf008f7eb5b93b583fdfab6927f8dfa4f94197fa0d70ba",
+      "size": 166752
+    },
+    "assets/ritm-jack-russell/frames/idle_2_to_1/002.png": {
+      "sha256": "1c68f7a7a5d637f667979119a1f13f7b673a84727c3728c99b02548b823bc4f5",
+      "size": 174886
+    },
+    "assets/ritm-jack-russell/frames/idle_2_to_1/003.png": {
+      "sha256": "020e9ddf86923e667d913aa4a08f4b051de35ad2be5177ebe6803571134f32d9",
+      "size": 146942
+    },
+    "assets/ritm-jack-russell/frames/idle_2_to_1/004.png": {
+      "sha256": "35f40e5e35420c87631488c3391b3cdb780aa8eff5d5c4b475cf5416ce80215b",
+      "size": 152535
+    },
+    "assets/ritm-jack-russell/manifest.json": {
+      "sha256": "2c5bb1c3104a288558d499b5556de6e81f315d82ba67128963073eaf81fa96ec",
+      "size": 12486
+    },
+    "assets/ritm-kitten/frames/focus_end/001.png": {
+      "sha256": "18556f5b9c88390fdcf89ada0bafbbfefab1322c89a01139109d0a4a267ff932",
+      "size": 108451
+    },
+    "assets/ritm-kitten/frames/focus_end/002.png": {
+      "sha256": "726629f253b2ea534a6c4a5d69a7eb8b4eaefe12b6776e1c0c3494bd7384f85e",
+      "size": 104508
+    },
+    "assets/ritm-kitten/frames/focus_end/003.png": {
+      "sha256": "a27a131891fad0b29f0c0970f11e00702454988aa2600e61cd0e5f607e5b7ddd",
+      "size": 106445
+    },
+    "assets/ritm-kitten/frames/focus_end/004.png": {
+      "sha256": "ede5d33c5fa9301fd78e5d5f9339f771c603a43c0ca2fc8403140888fd7356bf",
+      "size": 106473
+    },
+    "assets/ritm-kitten/frames/focus_end/005.png": {
+      "sha256": "a125a68726d893d66deaeff0374257ed0828571643b8c0f99ebcf6482fdf5ad4",
+      "size": 111581
+    },
+    "assets/ritm-kitten/frames/focus_loop/001.png": {
+      "sha256": "18556f5b9c88390fdcf89ada0bafbbfefab1322c89a01139109d0a4a267ff932",
+      "size": 108451
+    },
+    "assets/ritm-kitten/frames/focus_loop/002.png": {
+      "sha256": "33caa548c130fd042a9db6355ebbfceec5f81fda63bb868c858d7b519f67c59a",
+      "size": 108509
+    },
+    "assets/ritm-kitten/frames/focus_loop/003.png": {
+      "sha256": "726629f253b2ea534a6c4a5d69a7eb8b4eaefe12b6776e1c0c3494bd7384f85e",
+      "size": 104508
+    },
+    "assets/ritm-kitten/frames/focus_loop/004.png": {
+      "sha256": "33caa548c130fd042a9db6355ebbfceec5f81fda63bb868c858d7b519f67c59a",
+      "size": 108509
+    },
+    "assets/ritm-kitten/frames/focus_loop/005.png": {
+      "sha256": "18556f5b9c88390fdcf89ada0bafbbfefab1322c89a01139109d0a4a267ff932",
+      "size": 108451
+    },
+    "assets/ritm-kitten/frames/focus_start/001.png": {
+      "sha256": "a125a68726d893d66deaeff0374257ed0828571643b8c0f99ebcf6482fdf5ad4",
+      "size": 111581
+    },
+    "assets/ritm-kitten/frames/focus_start/002.png": {
+      "sha256": "e5801af49747fc744848d0ee7c33d7cf02dd14c15f5f55d523f1c852f7b212da",
+      "size": 111672
+    },
+    "assets/ritm-kitten/frames/focus_start/003.png": {
+      "sha256": "ede5d33c5fa9301fd78e5d5f9339f771c603a43c0ca2fc8403140888fd7356bf",
+      "size": 106473
+    },
+    "assets/ritm-kitten/frames/focus_start/004.png": {
+      "sha256": "a38c9f44b8f3c9c7dcb205f9cfca2eefc605b2193d349440bd99b3c96f45b947",
+      "size": 105467
+    },
+    "assets/ritm-kitten/frames/focus_start/005.png": {
+      "sha256": "18556f5b9c88390fdcf89ada0bafbbfefab1322c89a01139109d0a4a267ff932",
+      "size": 108451
+    },
+    "assets/ritm-kitten/frames/happy/001.png": {
+      "sha256": "a125a68726d893d66deaeff0374257ed0828571643b8c0f99ebcf6482fdf5ad4",
+      "size": 111581
+    },
+    "assets/ritm-kitten/frames/happy/002.png": {
+      "sha256": "6c803c05a00073e841145514ee7b4ae887ea5174d7061d1806b71aaf3d924206",
+      "size": 108345
+    },
+    "assets/ritm-kitten/frames/happy/003.png": {
+      "sha256": "4f404519fb6a6808a73439825848de3a5f49e6c0e21736ac465af710ee1a6eec",
+      "size": 119563
+    },
+    "assets/ritm-kitten/frames/happy/004.png": {
+      "sha256": "9e7455e02b2b27c1fa3580bd783c77768a6364ce147078d42b48292c91ffd323",
+      "size": 119532
+    },
+    "assets/ritm-kitten/frames/happy/005.png": {
+      "sha256": "a08791cc5b2a622e399c57ec5b27ca789362c2c3db8b1707ad32f52944e9fc84",
+      "size": 119498
+    },
+    "assets/ritm-kitten/frames/happy/006.png": {
+      "sha256": "9e7455e02b2b27c1fa3580bd783c77768a6364ce147078d42b48292c91ffd323",
+      "size": 119532
+    },
+    "assets/ritm-kitten/frames/happy/007.png": {
+      "sha256": "dcda502ad4f4816d332e2ad95b986526744187bdd010f6e8736df5ee6043bb4a",
+      "size": 119562
+    },
+    "assets/ritm-kitten/frames/happy/008.png": {
+      "sha256": "77f5ba574fcbffdf43e186e7ea7f2bf1edda5228c3e95bb5fa65d4f5c9b40616",
+      "size": 116059
+    },
+    "assets/ritm-kitten/frames/happy/009.png": {
+      "sha256": "665b54663ca2e266acf0eb457834d42f7952efbb7a481096a040c409cc5dffaa",
+      "size": 119580
+    },
+    "assets/ritm-kitten/frames/happy/010.png": {
+      "sha256": "a125a68726d893d66deaeff0374257ed0828571643b8c0f99ebcf6482fdf5ad4",
+      "size": 111581
+    },
+    "assets/ritm-kitten/frames/idle_1/001.png": {
+      "sha256": "a125a68726d893d66deaeff0374257ed0828571643b8c0f99ebcf6482fdf5ad4",
+      "size": 111581
+    },
+    "assets/ritm-kitten/frames/idle_1/002.png": {
+      "sha256": "b92e726625d3764fdf492f5a27b9452e557fcec90e8d828abe4a62c883974a8e",
+      "size": 111616
+    },
+    "assets/ritm-kitten/frames/idle_1/003.png": {
+      "sha256": "e5801af49747fc744848d0ee7c33d7cf02dd14c15f5f55d523f1c852f7b212da",
+      "size": 111672
+    },
+    "assets/ritm-kitten/frames/idle_1/004.png": {
+      "sha256": "b92e726625d3764fdf492f5a27b9452e557fcec90e8d828abe4a62c883974a8e",
+      "size": 111616
+    },
+    "assets/ritm-kitten/frames/idle_1/005.png": {
+      "sha256": "a125a68726d893d66deaeff0374257ed0828571643b8c0f99ebcf6482fdf5ad4",
+      "size": 111581
+    },
+    "assets/ritm-kitten/frames/idle_1/006.png": {
+      "sha256": "608be35b2c1ab66e4b0a21d84273f047b02e0f5b0ee74dc2d224892947fc3725",
+      "size": 107800
+    },
+    "assets/ritm-kitten/frames/idle_1/007.png": {
+      "sha256": "a125a68726d893d66deaeff0374257ed0828571643b8c0f99ebcf6482fdf5ad4",
+      "size": 111581
+    },
+    "assets/ritm-kitten/frames/idle_1_to_2/001.png": {
+      "sha256": "a125a68726d893d66deaeff0374257ed0828571643b8c0f99ebcf6482fdf5ad4",
+      "size": 111581
+    },
+    "assets/ritm-kitten/frames/idle_1_to_2/002.png": {
+      "sha256": "8c6fa6781e0aafcb16e0970f1364fce68f49f0b5114c0e70041b0aae82dc1cc5",
+      "size": 109237
+    },
+    "assets/ritm-kitten/frames/idle_1_to_2/003.png": {
+      "sha256": "ede5d33c5fa9301fd78e5d5f9339f771c603a43c0ca2fc8403140888fd7356bf",
+      "size": 106473
+    },
+    "assets/ritm-kitten/frames/idle_1_to_2/004.png": {
+      "sha256": "a1efc79d7e07d62d20d43e8665424364d5db3ab05ceaabc1fe2b3faeddc81b95",
+      "size": 108789
+    },
+    "assets/ritm-kitten/frames/idle_1_to_2/005.png": {
+      "sha256": "9fae92d6f2101a3e2e266b98974b69db1b6ec9630c244d3d153f08da3439e3c9",
+      "size": 106145
+    },
+    "assets/ritm-kitten/frames/idle_1_to_2/006.png": {
+      "sha256": "554cde7dbc71031613e015cd45b75ba00e41760e17f054535f4b5364db37aa3b",
+      "size": 100245
+    },
+    "assets/ritm-kitten/frames/idle_2/001.png": {
+      "sha256": "554cde7dbc71031613e015cd45b75ba00e41760e17f054535f4b5364db37aa3b",
+      "size": 100245
+    },
+    "assets/ritm-kitten/frames/idle_2/002.png": {
+      "sha256": "e2d3db05046bb4ba6f617a670b633465393cd58b858948f40a3b161aba45ab5a",
+      "size": 100277
+    },
+    "assets/ritm-kitten/frames/idle_2/003.png": {
+      "sha256": "addf8b2c7763a0f50279608cf9faa28763556b566415271b70e3ff6ed5d48cb6",
+      "size": 100331
+    },
+    "assets/ritm-kitten/frames/idle_2/004.png": {
+      "sha256": "3ba136b0ec8fea7190698cd64c137bb647025d408cc222acf7ff77387734e6f8",
+      "size": 100370
+    },
+    "assets/ritm-kitten/frames/idle_2/005.png": {
+      "sha256": "addf8b2c7763a0f50279608cf9faa28763556b566415271b70e3ff6ed5d48cb6",
+      "size": 100331
+    },
+    "assets/ritm-kitten/frames/idle_2/006.png": {
+      "sha256": "e2d3db05046bb4ba6f617a670b633465393cd58b858948f40a3b161aba45ab5a",
+      "size": 100277
+    },
+    "assets/ritm-kitten/frames/idle_2/007.png": {
+      "sha256": "554cde7dbc71031613e015cd45b75ba00e41760e17f054535f4b5364db37aa3b",
+      "size": 100245
+    },
+    "assets/ritm-kitten/frames/idle_2_to_1/001.png": {
+      "sha256": "554cde7dbc71031613e015cd45b75ba00e41760e17f054535f4b5364db37aa3b",
+      "size": 100245
+    },
+    "assets/ritm-kitten/frames/idle_2_to_1/002.png": {
+      "sha256": "4fb86a9e262d0d690592f9439457f704fc4b441f82a67f1dea0670372283fba6",
+      "size": 100728
+    },
+    "assets/ritm-kitten/frames/idle_2_to_1/003.png": {
+      "sha256": "b4abff39aa2146aa63539182f7e403049fcd8082e72e64e773918cee437325c7",
+      "size": 106512
+    },
+    "assets/ritm-kitten/frames/idle_2_to_1/004.png": {
+      "sha256": "a1efc79d7e07d62d20d43e8665424364d5db3ab05ceaabc1fe2b3faeddc81b95",
+      "size": 108789
+    },
+    "assets/ritm-kitten/frames/idle_2_to_1/005.png": {
+      "sha256": "ede5d33c5fa9301fd78e5d5f9339f771c603a43c0ca2fc8403140888fd7356bf",
+      "size": 106473
+    },
+    "assets/ritm-kitten/frames/idle_2_to_1/006.png": {
+      "sha256": "a125a68726d893d66deaeff0374257ed0828571643b8c0f99ebcf6482fdf5ad4",
+      "size": 111581
+    },
+    "assets/ritm-kitten/manifest.json": {
+      "sha256": "55ed605e8ee09c3c54d8113500f8c3a4d83f9f80414f96123394062c16044570",
+      "size": 6594
+    },
+    "assets/ritm-red-dragon/frames/focus_end/001.png": {
+      "sha256": "b4bc60516f031f2f515bc9141e7fbe5173bc2605524d39530f347a96ece23d53",
+      "size": 212278
+    },
+    "assets/ritm-red-dragon/frames/focus_end/002.png": {
+      "sha256": "cabc14d358f9bf0535135cdd32d0d5cadf4f6dbc58265c3231624a01b20862a5",
+      "size": 199956
+    },
+    "assets/ritm-red-dragon/frames/focus_end/003.png": {
+      "sha256": "e21620d0415095cae9caeebb4e187bd5eeded127d429487fca81f291d8bfd6eb",
+      "size": 216610
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/001.png": {
+      "sha256": "b4bc60516f031f2f515bc9141e7fbe5173bc2605524d39530f347a96ece23d53",
+      "size": 212278
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/002.png": {
+      "sha256": "19cd7aafab7343dd77193825f4f6a5725f846daf950c7d1b7221d5baad7bb647",
+      "size": 212078
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/003.png": {
+      "sha256": "5dd074ba1f39a996b63892a77e4776802500d8782fd92b9f1dbefe38347b0cc9",
+      "size": 211818
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/004.png": {
+      "sha256": "61bf4aaa47a045c006eeaba469c8cb58adb3570238febf95dd38c12b2e9154c5",
+      "size": 212391
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/005.png": {
+      "sha256": "b182018c471743b91f3c98e56b801a3949ac79bf39e20c88b2516dfed3f801c0",
+      "size": 212697
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/006.png": {
+      "sha256": "b00cfc14fb4b29e8abcd6901f837490636ed426c59d39a1b3cacbc9c676c9e53",
+      "size": 211971
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/007.png": {
+      "sha256": "863a777c706f13f84107338a93e3e738c3a904e2eaf4ce0fd51d8913fd6cd31f",
+      "size": 211846
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/008.png": {
+      "sha256": "e801354eb42026c68b22310f0d994d31ce35ed4b0971149dabac0c9f236bcc7e",
+      "size": 212448
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/009.png": {
+      "sha256": "2de08f62bcde980e2b3e07aa8a608f05914e32a24b2837d2e7d464dd95f50aaf",
+      "size": 212500
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/010.png": {
+      "sha256": "8f3b84f8384e1476db67b1b4e19682acf756d42ee607dd9e089bd238590d7986",
+      "size": 211828
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/011.png": {
+      "sha256": "28b56fe18acfc924a8f7d0de779d30d4247fa021d03aca6a65d268ab69cca490",
+      "size": 211900
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/012.png": {
+      "sha256": "875f447144295634dd345ee6478851ea2f740a9af0d5d71588d7c0164a4593ea",
+      "size": 212524
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/013.png": {
+      "sha256": "7842cb489842d7fe00a6c8215a369f9cd8b299035a4db2ca298fc31c65d51914",
+      "size": 212455
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/014.png": {
+      "sha256": "df7b37c7ef4037b388c69a23382a3179498661acbc26337f3cf630a253a4db16",
+      "size": 211849
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/015.png": {
+      "sha256": "c356c36f71de9d6672e4d35c153dd129cc5801994a9da2d9b415e91ee0be8bc7",
+      "size": 212132
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/016.png": {
+      "sha256": "ac66592a26ef551d54b6bdebc1d320a6f41e768b359f0e87570be54f061623fd",
+      "size": 212736
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/017.png": {
+      "sha256": "1c8c453352c939e64fed741edc69f7ee6296f47bc07cee7d7f9eb2bdd5456f3c",
+      "size": 212255
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/018.png": {
+      "sha256": "c719d9112bff5a35dbb74232c4043f61daa47ceab60fd07e983bb1fb19535e71",
+      "size": 211740
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/019.png": {
+      "sha256": "9bf7c0fcd913f84fafc098a0cd961e209a6eac4f69086eae14b86939019e5031",
+      "size": 212263
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/020.png": {
+      "sha256": "19a69a6f6498a3e7c02522e3146f5cd1074c612727e9545b668f0a92b34b201f",
+      "size": 212737
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/021.png": {
+      "sha256": "b59a4399d695583d749ee912a80d47b2b7d4a44dcf5a8268db1b8d918cb07c19",
+      "size": 212001
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/022.png": {
+      "sha256": "f727a4f9e49791e60feed93c51aff024051d353cfdf161a89af30d79876096f7",
+      "size": 211808
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/023.png": {
+      "sha256": "8db5f123cd89e64131b4b0bc86a7c01659e15cd4142280127ff55d157a6ae10a",
+      "size": 212454
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/024.png": {
+      "sha256": "b43565d4bb2a915e7dca6ba10396a0ca3cdfdf0cba3da6ff85e14ea05f6ebfbb",
+      "size": 212475
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/025.png": {
+      "sha256": "2659aadef2d3c123d4489335bfb64d2322b6c6d403cb4e9a8c795be00020d777",
+      "size": 211876
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/026.png": {
+      "sha256": "4b1ead886d8ad114c9bc62a5c9f356919dc906dedf17d495447cd33e0aab71eb",
+      "size": 211850
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/027.png": {
+      "sha256": "13905861cae4766c88caa60ca55017030d524cfa2c4b53b2af6ca0fe00222afa",
+      "size": 212113
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/028.png": {
+      "sha256": "83cc823cee92f82067f515d56d53e69b4deb0b7003c4e07ee29b0644328bbccb",
+      "size": 212049
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/029.png": {
+      "sha256": "aedb719bad6e6cd257c9feebeac9e7e52998fb6dc7eba3f8f55775d41b8cb451",
+      "size": 211736
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/030.png": {
+      "sha256": "b273d7c8fbf66d2b505db9066849bb3064c71a149434d3249267fbd8588bda12",
+      "size": 211705
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/031.png": {
+      "sha256": "6329395474294efecd1fd87161017456d20f97605c20dbee8516186aa3d14ecd",
+      "size": 212173
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/032.png": {
+      "sha256": "ec737348874740d5d4463663df0b5e3901be9ef9aa7594d3c3e67f94c17b6164",
+      "size": 211783
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/033.png": {
+      "sha256": "d59c47010c2d6448ac823feba8525bf0a448fe6272a08990523de9a86cb6f5d4",
+      "size": 211371
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/034.png": {
+      "sha256": "7bd60e27623942b206933c535210ce9e6308abfdd9a6162da7882a159e597ce4",
+      "size": 211685
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/035.png": {
+      "sha256": "6b485e952e0bdb5922c750cdb4ef197defce647682c7d645b4e700ab9692e3b8",
+      "size": 211832
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/036.png": {
+      "sha256": "e18c0dc3154e9239b969c2ee1b523379817a9c346ae114cd4c2a078a88f203c1",
+      "size": 211854
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/037.png": {
+      "sha256": "404f12fb5844dc0fd3631906d28c54ea71b9a945a94e69e3d4c08e88e7a348db",
+      "size": 211415
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/038.png": {
+      "sha256": "016e1e3ab95f0a09f4692bf0355e18922be5007cdbb1910b1a099d042ba04714",
+      "size": 211132
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/039.png": {
+      "sha256": "2b0183a0adf2c884b9bab98534f43b6449b500796a4aae8ca65bc27e0bba2ac8",
+      "size": 211452
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/040.png": {
+      "sha256": "91c2736bcb86e21a1f717ada390591447d3ee26bd72999042ea3a51e2ae2d158",
+      "size": 211397
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/041.png": {
+      "sha256": "6ba115abaddf7330de3a1412dc14cd6c41645d6ec887b4de51c06810dd1bae79",
+      "size": 211088
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/042.png": {
+      "sha256": "4af6a76b1b78baf67f1aa4f2ed99f3b49d389d8169b791704a9c1720380dbd34",
+      "size": 211180
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/043.png": {
+      "sha256": "c62c8302d75bc741982ba8f96411029ea5f81a0e5f20b5dcd98421474cb59de5",
+      "size": 211470
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/044.png": {
+      "sha256": "91ab220f3aae48b8600118fc0721022d24ec266dd5197a34311f63321b3542e0",
+      "size": 211660
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/045.png": {
+      "sha256": "9a47a8aeca565843e7da5586fcecfc8f168ac018d6591cf01de2aec7de599396",
+      "size": 211349
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/046.png": {
+      "sha256": "326d199295699147e0d6e8e776868d5cbefd6f6b5acca645699df58ad0e083f0",
+      "size": 211559
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/047.png": {
+      "sha256": "be0eed7dbb1b9f2ee36d54ac5b4910b06cb93e17ca1c7af503673a3fc06601e7",
+      "size": 211958
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/048.png": {
+      "sha256": "d34aa99878e1f193b6d6e9113bef3eeae0d43defbf5ec1f834e7f43d594df541",
+      "size": 212018
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/049.png": {
+      "sha256": "88657b2364e646a40bc4f6c1c45d9595e9b426907d435f8745246f03fc2443a7",
+      "size": 211744
+    },
+    "assets/ritm-red-dragon/frames/focus_loop/050.png": {
+      "sha256": "7b741fd968f0e4d952fcbd6f2191a5facfc39598a89285a08e73c295c9db8f36",
+      "size": 212032
+    },
+    "assets/ritm-red-dragon/frames/focus_start/001.png": {
+      "sha256": "e21620d0415095cae9caeebb4e187bd5eeded127d429487fca81f291d8bfd6eb",
+      "size": 216610
+    },
+    "assets/ritm-red-dragon/frames/focus_start/002.png": {
+      "sha256": "cabc14d358f9bf0535135cdd32d0d5cadf4f6dbc58265c3231624a01b20862a5",
+      "size": 199956
+    },
+    "assets/ritm-red-dragon/frames/focus_start/003.png": {
+      "sha256": "b4bc60516f031f2f515bc9141e7fbe5173bc2605524d39530f347a96ece23d53",
+      "size": 212278
+    },
+    "assets/ritm-red-dragon/frames/happy/001.png": {
+      "sha256": "e21620d0415095cae9caeebb4e187bd5eeded127d429487fca81f291d8bfd6eb",
+      "size": 216610
+    },
+    "assets/ritm-red-dragon/frames/happy/002.png": {
+      "sha256": "22b532173e6ee8b07972575fbb0f9ec545c9c75d459ef2cd8bd544f693c3f546",
+      "size": 231397
+    },
+    "assets/ritm-red-dragon/frames/happy/003.png": {
+      "sha256": "a3a2edf9b6d00181e54c534fa840986bfa3a14d880f8eac7c7e9c43e636a9333",
+      "size": 231447
+    },
+    "assets/ritm-red-dragon/frames/happy/004.png": {
+      "sha256": "441df598adf518d815e6ff35539fd902c7fca3b1e2cc8180a65be5718b6703e8",
+      "size": 212468
+    },
+    "assets/ritm-red-dragon/frames/happy/005.png": {
+      "sha256": "71b9f4fde0f6ddab152c755ec9a5e933988ec09f8a0ffc29f89df2db4342ca4e",
+      "size": 212457
+    },
+    "assets/ritm-red-dragon/frames/happy/006.png": {
+      "sha256": "441df598adf518d815e6ff35539fd902c7fca3b1e2cc8180a65be5718b6703e8",
+      "size": 212468
+    },
+    "assets/ritm-red-dragon/frames/happy/007.png": {
+      "sha256": "a3a2edf9b6d00181e54c534fa840986bfa3a14d880f8eac7c7e9c43e636a9333",
+      "size": 231447
+    },
+    "assets/ritm-red-dragon/frames/happy/008.png": {
+      "sha256": "22b532173e6ee8b07972575fbb0f9ec545c9c75d459ef2cd8bd544f693c3f546",
+      "size": 231397
+    },
+    "assets/ritm-red-dragon/frames/happy/009.png": {
+      "sha256": "e21620d0415095cae9caeebb4e187bd5eeded127d429487fca81f291d8bfd6eb",
+      "size": 216610
+    },
+    "assets/ritm-red-dragon/frames/idle_1/001.png": {
+      "sha256": "e21620d0415095cae9caeebb4e187bd5eeded127d429487fca81f291d8bfd6eb",
+      "size": 216610
+    },
+    "assets/ritm-red-dragon/frames/idle_1/002.png": {
+      "sha256": "36d16a3e9a5b13edc83752a0781649036cff5b4745ff63ce9c366932dd8ff8aa",
+      "size": 215312
+    },
+    "assets/ritm-red-dragon/frames/idle_1/003.png": {
+      "sha256": "e21620d0415095cae9caeebb4e187bd5eeded127d429487fca81f291d8bfd6eb",
+      "size": 216610
+    },
+    "assets/ritm-red-dragon/frames/idle_1_to_2/001.png": {
+      "sha256": "e21620d0415095cae9caeebb4e187bd5eeded127d429487fca81f291d8bfd6eb",
+      "size": 216610
+    },
+    "assets/ritm-red-dragon/frames/idle_1_to_2/002.png": {
+      "sha256": "03cbbe7dc880a3d4a6358addb17b24784d2c7b2818fdaf1e8fdb23d9ac6370a5",
+      "size": 191936
+    },
+    "assets/ritm-red-dragon/frames/idle_1_to_2/003.png": {
+      "sha256": "e1b0061661fd7da4f5c6e126b1beaef9e516ba5845bc844f22c92de8293934f3",
+      "size": 190782
+    },
+    "assets/ritm-red-dragon/frames/idle_1_to_2/004.png": {
+      "sha256": "5ce5f3906ca934b084cc628f804c38e041508607a7c1b3fd5914bdee73b49321",
+      "size": 166931
+    },
+    "assets/ritm-red-dragon/frames/idle_2/001.png": {
+      "sha256": "5ce5f3906ca934b084cc628f804c38e041508607a7c1b3fd5914bdee73b49321",
+      "size": 166931
+    },
+    "assets/ritm-red-dragon/frames/idle_2/002.png": {
+      "sha256": "c2d016a3269965b4ed7241c7f07e8e8f1e5fd7afe66211d551f2f57359965da4",
+      "size": 166959
+    },
+    "assets/ritm-red-dragon/frames/idle_2/003.png": {
+      "sha256": "5ce5f3906ca934b084cc628f804c38e041508607a7c1b3fd5914bdee73b49321",
+      "size": 166931
+    },
+    "assets/ritm-red-dragon/frames/idle_2_to_1/001.png": {
+      "sha256": "5ce5f3906ca934b084cc628f804c38e041508607a7c1b3fd5914bdee73b49321",
+      "size": 166931
+    },
+    "assets/ritm-red-dragon/frames/idle_2_to_1/002.png": {
+      "sha256": "e1b0061661fd7da4f5c6e126b1beaef9e516ba5845bc844f22c92de8293934f3",
+      "size": 190782
+    },
+    "assets/ritm-red-dragon/frames/idle_2_to_1/003.png": {
+      "sha256": "03cbbe7dc880a3d4a6358addb17b24784d2c7b2818fdaf1e8fdb23d9ac6370a5",
+      "size": 191936
+    },
+    "assets/ritm-red-dragon/frames/idle_2_to_1/004.png": {
+      "sha256": "e21620d0415095cae9caeebb4e187bd5eeded127d429487fca81f291d8bfd6eb",
+      "size": 216610
+    },
+    "assets/ritm-red-dragon/manifest.json": {
+      "sha256": "3862af8270f6158aaf30a8e25e9e61503288c9a53fc20a6773bfb6d344a8ab5a",
+      "size": 9187
+    },
+    "docs/DEVELOPMENT.md": {
+      "sha256": "b02176bad25b6b7f7225563243195c915f3249b37fd16250d0b32bf60282b60e",
+      "size": 1309
+    },
+    "docs/TESTING.md": {
+      "sha256": "5565025278385c81fea730d3ea071faea06368d688755357e37a1fe372f23641",
+      "size": 906
+    },
+    "packaging/README.md": {
+      "sha256": "58f05e8320b871d879b499a4cd0150e8cf3968759eef440ae50aaeb770528924",
+      "size": 4651
+    },
+    "packaging/desktop-inputs.json": {
+      "sha256": "1aa67dd5150c35106fdd579cc948c854ffab92c75cf27de6034704f777a51109",
+      "size": 6897
+    },
+    "packaging/linux/Dockerfile.smoke": {
+      "sha256": "6a9aaa386d61cbb1bbcd0a36f78dfc20b379e239fcd498cef10299a45de7a50b",
+      "size": 626
+    },
+    "pyproject.toml": {
+      "sha256": "f237a9260bf7a45ae812c97b5101d0623457d4aa47ceb25ff51500bca0656ce3",
+      "size": 2194
+    },
+    "pysidedeploy.spec": {
+      "sha256": "28b4a64f3941ebc85279bd15bf9f615034c778a5117ed58e1ab91eb4cb9d775b",
+      "size": 1529
+    },
+    "scripts/build_linux.py": {
+      "sha256": "fbf2599df4fcd0f5133ff51b81c516531491e6fa95f536f3a718994a38b09211",
+      "size": 7708
+    },
+    "scripts/check_garden_wheel.py": {
+      "sha256": "f0b59f9dfe6f551e90524894f0da38dc361785d8ca24d21367c26caae2d01d78",
+      "size": 2816
+    },
+    "scripts/check_linux_build.py": {
+      "sha256": "1b17737b472b1c9dfc8d05a8e3e45b957e818e05f9faec3bee2ebd0fd25efab4",
+      "size": 3863
+    },
+    "scripts/check_prepared.py": {
+      "sha256": "5de0443812a73960c3de7d6db1c4c76c1b1e832a152f8c37227f8313f9eb0c2c",
+      "size": 2392
+    },
+    "scripts/companion_probe.py": {
+      "sha256": "931d9f84da7ee4f1acbe68d41b6c4a425ee510cfe14611c29ebf31dc7ff44f52",
+      "size": 7502
+    },
+    "scripts/release_inputs.py": {
+      "sha256": "dd92650fbe5e5620facd26e7b74fa2876a7a3ef0cc7ddba815c40e40e65eec35",
+      "size": 13541
+    },
+    "src/main.py": {
+      "sha256": "69b0161f34590fa503986b1799a368cc17b2624aa15eef0d7cefa7f4e86f3e66",
+      "size": 177
+    },
+    "src/ritm/__init__.py": {
+      "sha256": "aebdc234520f78277efcb8f6c28c2e3d9c9729bf7e8541029de6e4c91417e715",
+      "size": 108
+    },
+    "src/ritm/__main__.py": {
+      "sha256": "545320e3db7c9b609ba711e1ad933abf995b71b259a0d20f994ed4ad542c7a4f",
+      "size": 52
+    },
+    "src/ritm/app.py": {
+      "sha256": "ac0291ad2d4c2f489fad90e307f09ea30e931cf76a94dad6848b72d664f2a01e",
+      "size": 6941
+    },
+    "src/ritm/application/__init__.py": {
+      "sha256": "e9c39d9ba15cf5f7ad68992e9ddbb278d7e4728f26d4e89c8416a863b811ad30",
+      "size": 135
+    },
+    "src/ritm/application/calendar.py": {
+      "sha256": "bd43e27a09ac83f291c4edb58b5d7003a6434bfd9c89339fa8baf220c0952fee",
+      "size": 1293
+    },
+    "src/ritm/application/drafts.py": {
+      "sha256": "63c2fee79f64be69f4eb26ca2613463ae7221043003cd070657074bd7f5f0cc3",
+      "size": 6387
+    },
+    "src/ritm/application/file_context.py": {
+      "sha256": "b835cb8723e1f6e063927b7a73a9418ba2f019c809e52ab3574c331eb76516d6",
+      "size": 3080
+    },
+    "src/ritm/application/garden_events.py": {
+      "sha256": "e33fb5172de77378794fd43935ea7c4169bf17c3e3daf293150283b86cbe7879",
+      "size": 8767
+    },
+    "src/ritm/application/garden_progress.py": {
+      "sha256": "918fe545c3ad941259dc49a8b53fd2e5d664e9a5d6d45c1b0e1735139d1ee009",
+      "size": 3092
+    },
+    "src/ritm/application/garden_runtime.py": {
+      "sha256": "61bdd95722d849c3f0d03b91e4afece201bd3fba6fb1988e2c16488eae167107",
+      "size": 4010
+    },
+    "src/ritm/application/mail_context.py": {
+      "sha256": "ef85cc3359e3d009d2e437e8022e3424691901ce164a3420074934e4ead1ba62",
+      "size": 3329
+    },
+    "src/ritm/application/mail_proposals.py": {
+      "sha256": "5cfff1219e2a0411e33dac1ba9abc41758a6b16f913609f01d9e9a5bed98ebcd",
+      "size": 9067
+    },
+    "src/ritm/application/media.py": {
+      "sha256": "db133d8aeed0080785ea99e2a6c4bc671eea5f26ee8682e7893574d8a2cb3071",
+      "size": 7351
+    },
+    "src/ritm/application/planning.py": {
+      "sha256": "1b3b69b61d3ef9cb2e2eb0b4e4139e044de65b14916f79185dad40404244e08f",
+      "size": 7752
+    },
+    "src/ritm/application/sync_merge.py": {
+      "sha256": "bd96e029f5492738953ae2fcfb212e76d57d18643d0b0a0fb044f8548373d732",
+      "size": 2504
+    },
+    "src/ritm/application/task_updates.py": {
+      "sha256": "e274a0ee3f9a91f6d56f7854a7ae32f61ccc481dcd0149eed6874a17c25f7c5f",
+      "size": 11146
+    },
+    "src/ritm/application/tasks.py": {
+      "sha256": "b54189f9db17b6927b1cf62c01f105f3a5fc81ec15f2e19843d4ef1452241801",
+      "size": 4276
+    },
+    "src/ritm/domain/__init__.py": {
+      "sha256": "999548b60cf5143948b602b98398748eca44028868c9a0285eb8d5271317176a",
+      "size": 105
+    },
+    "src/ritm/domain/calendar.py": {
+      "sha256": "04d0c1966269e43942c809b75ed4d0abead3ede9d6449ddee3719e2116d4c5de",
+      "size": 3946
+    },
+    "src/ritm/domain/companion.py": {
+      "sha256": "c445e72e91374ef800dfb1b0f7553518fb9ab3279ecfdf545af84b3a79089b48",
+      "size": 3859
+    },
+    "src/ritm/domain/companion_animation.py": {
+      "sha256": "f47fe4fdacff5924ea4d2387fe18a1cf23ea3f1ea3649f21199570b1d6b2c51a",
+      "size": 2461
+    },
+    "src/ritm/domain/completion.py": {
+      "sha256": "273ea85ad52d11d592503ddbabddd878c85458c3fb9d28e8e236c356c76e39e2",
+      "size": 6291
+    },
+    "src/ritm/domain/focus.py": {
+      "sha256": "5e189b98f59fb04074c633e7666f48c4c4a5be969be237a9609c0ef6a10ed3ee",
+      "size": 1678
+    },
+    "src/ritm/domain/garden.py": {
+      "sha256": "5a453283d479f09e3ba8d444e3c87d0eaf9b10adf21235096373531623f770da",
+      "size": 13476
+    },
+    "src/ritm/domain/garden_achievements.py": {
+      "sha256": "8c3f6cb9dd1db8cff702adcb871a4b05e4d1851736b29344a13bd4b69aba1b0b",
+      "size": 8424
+    },
+    "src/ritm/domain/garden_archive.py": {
+      "sha256": "22261ea98254914be3c23df2e2d94addbbb968509070074ebfcd3a0734c01f9e",
+      "size": 5910
+    },
+    "src/ritm/domain/garden_payments.py": {
+      "sha256": "f02bcb25027ebbd5ee8bf16e0637a788b07bcf4fdd8e6e895978ad20d3ad7a08",
+      "size": 8657
+    },
+    "src/ritm/domain/garden_rewards.py": {
+      "sha256": "920128335fc42f183b576ec03bea1f72abdfb56fcb9deed67f881c932416c3cd",
+      "size": 7158
+    },
+    "src/ritm/domain/pomodoro.py": {
+      "sha256": "b4cd15c2654883887db8895ca9817523306a114523f3569bcf029673ee32e9de",
+      "size": 2921
+    },
+    "src/ritm/domain/recurrence.py": {
+      "sha256": "1ea705bd856ba831e0b6af2dc927ae214f06e25758fdc6b6ea13f7896f47e24f",
+      "size": 1186
+    },
+    "src/ritm/domain/skills.py": {
+      "sha256": "02270186ac6074384b40e48dedff7d0e418836eca10943264aae83377b947288",
+      "size": 1900
+    },
+    "src/ritm/domain/sources.py": {
+      "sha256": "f18fb96c4b8864f7afe6150122463d538ce51f932561466cb96e634b576b8e1e",
+      "size": 2817
+    },
+    "src/ritm/domain/statistics.py": {
+      "sha256": "3972e7281349a50de8caf0dc13ce37b0f328a79e67241f6b0233f6aff1620636",
+      "size": 2719
+    },
+    "src/ritm/domain/task_list.py": {
+      "sha256": "e1fc5d58024f62c4d309116b4b0d95330a5b89da4e991055b4f6d8d6e71b7d5c",
+      "size": 2602
+    },
+    "src/ritm/domain/tasks.py": {
+      "sha256": "37424d6bb7be0473b61ab320f3cd16d27a7dcba7984cdd5712a8bb323068716e",
+      "size": 4216
+    },
+    "src/ritm/domain/weights.py": {
+      "sha256": "1cac7a66b7972413d69c99fd4e32ee72e1763848b9b387b9c389651ab775ca4b",
+      "size": 4461
+    },
+    "src/ritm/integrations/__init__.py": {
+      "sha256": "8d113c03b27a7f94b9ce434fc37e38b8943d92524581092fbc3ffd22ee2ba983",
+      "size": 81
+    },
+    "src/ritm/integrations/_sync_wire.py": {
+      "sha256": "620f096898d472fd447c3ccfaf97cc57090b1be289cb618384be097fce77f597",
+      "size": 2522
+    },
+    "src/ritm/integrations/assistant.py": {
+      "sha256": "d3a738e1997c1e0d2b7b1e68473c99dd97cde20e9ad73e8a5d73c49566ccde6d",
+      "size": 5108
+    },
+    "src/ritm/integrations/assistant_prompt.py": {
+      "sha256": "49f600bdf2a2d1677d0f56a95bfe421f76c71d92055fc8704afe3b7aa2162b37",
+      "size": 10248
+    },
+    "src/ritm/integrations/chatgpt.py": {
+      "sha256": "d2af11bcaa0c35a134ae8dd9efd28d5415d4a30ba1ed5d5d646cb47359bab461",
+      "size": 22932
+    },
+    "src/ritm/integrations/copilot.py": {
+      "sha256": "3f1f004f0152a91b1f81cde66dc22d8c556fe2edb39008ae6dac7b0f4fbd6e19",
+      "size": 7682
+    },
+    "src/ritm/integrations/copilot_account.py": {
+      "sha256": "cbd00adfb6662b01c3f26043960b026cce84773ef7b0b749c42d590243f66a01",
+      "size": 7483
+    },
+    "src/ritm/integrations/file_text.py": {
+      "sha256": "80e1469a3a5dd185fec6da9bb43451c46cefc412c115369e6bebb5bcd4fa2969",
+      "size": 6041
+    },
+    "src/ritm/integrations/gmail.py": {
+      "sha256": "996f91fe809ad79341a4f8bf1ad2b8335f24adf2df973091e16d5af3ae1ede89",
+      "size": 15727
+    },
+    "src/ritm/integrations/google_auth.py": {
+      "sha256": "40b1e34a4627f34b7407349f318bd1f405e2d6cee0d805fe00b64d0ddba83672",
+      "size": 14416
+    },
+    "src/ritm/integrations/ollama.py": {
+      "sha256": "5f21dea7c0bdc587c95af9f92795c4eeb02adc01119c4788a8d61f63413ae119",
+      "size": 8626
+    },
+    "src/ritm/integrations/sync_calendar_effects.py": {
+      "sha256": "9711def825c8de91f868d4483576cc10d28e0675e575cd5388b174e5a5103df4",
+      "size": 3537
+    },
+    "src/ritm/integrations/sync_codec.py": {
+      "sha256": "ca7b7cfe27aaffc26117902eec98aa73994904e42c7c2a838f434e4e1469c068",
+      "size": 18388
+    },
+    "src/ritm/integrations/sync_history_plan.py": {
+      "sha256": "f7d4da092c57221b36b9206c025ac4c0296f13dd79c0f4d007e1ebdd388ec7a6",
+      "size": 21251
+    },
+    "src/ritm/integrations/sync_inbound.py": {
+      "sha256": "4e100eb66896b1fda3a5c2e972260b5f10575db1f5f7ed86aaa35dbbd2b3274e",
+      "size": 15196
+    },
+    "src/ritm/integrations/sync_lineage_plan.py": {
+      "sha256": "a5e3e1800075a1a78d3d2a22669915ae485a1f7a108330aa14f77d1bd1a925f9",
+      "size": 8238
+    },
+    "src/ritm/integrations/sync_operations.py": {
+      "sha256": "54a7e6baaf94a1a80808b9b69190cc572f7e5b771f5035c2a5cf61825eca6da1",
+      "size": 12118
+    },
+    "src/ritm/integrations/sync_pages.py": {
+      "sha256": "66fdff1871c479dc1fb10df3e5653ddcf3b6cba0a3013d0f4f1ffe8576f4df71",
+      "size": 10088
+    },
+    "src/ritm/integrations/sync_projection.py": {
+      "sha256": "f33a07b27dd8254ce4796ab3ca15daccdade6220561b87f1e11e4258d0dfc6ab",
+      "size": 13256
+    },
+    "src/ritm/integrations/sync_promotion_plan.py": {
+      "sha256": "d7048cd5b568d8c472be0cb88faeeb8fa3c935dbe739d4e3c9cd0ae25d2674c0",
+      "size": 8047
+    },
+    "src/ritm/integrations/sync_regular_changes.py": {
+      "sha256": "b771dbbd8fbacedac2bd51f5f9a1d96cd6d90c6dea1af3dab8a3892d4f895c5c",
+      "size": 6248
+    },
+    "src/ritm/integrations/sync_regular_plan.py": {
+      "sha256": "591d468a6b459509cbd870abe11071e09b153cf0fc42148cb3baa2278060fb41",
+      "size": 36232
+    },
+    "src/ritm/integrations/sync_transitions.py": {
+      "sha256": "7b5545b3804852ffd242dddf6655b84364f72d0dd858499506bc70093ee247a2",
+      "size": 15857
+    },
+    "src/ritm/platform/__init__.py": {
+      "sha256": "c9de52fc0e261ccdb3c24f775cb229e2986ccab6e977cc2dd98da17d4c4730ac",
+      "size": 77
+    },
+    "src/ritm/platform/autostart.py": {
+      "sha256": "f71a435fb3e846a28ddbf8bdf7c885fc50ec4b912404f0f56b6e56c87b4935aa",
+      "size": 2439
+    },
+    "src/ritm/platform/companion.py": {
+      "sha256": "8f2cdd39da4d86e3888da6e3f490f40c46c52dc239c39ef510d95c4828e4656d",
+      "size": 19190
+    },
+    "src/ritm/platform/credentials.py": {
+      "sha256": "165afc403a75fa0a5dd173a443f7f1282008eded0807089d2a996b32789f8234",
+      "size": 4853
+    },
+    "src/ritm/platform/desktop.py": {
+      "sha256": "33b5a3bb1216b2e07d2e98a4b0279762cf6d36ab6d511e18460ae13969eb8448",
+      "size": 4629
+    },
+    "src/ritm/platform/fullscreen.py": {
+      "sha256": "904941a32482d7001894dda56a02184dfa1b327e4d3d79c7e814a144a64b64c5",
+      "size": 3191
+    },
+    "src/ritm/platform/garden_assets.py": {
+      "sha256": "3a45b2eb2dcbc5dff8f92bcd5fedd266440db24c0cd359ffb903868d5f00ac41",
+      "size": 3987
+    },
+    "src/ritm/platform/gmail_credentials.py": {
+      "sha256": "ff103c9badc31c9b38cbc21edc909d3ad6495f63bb8b2dd978a4d77298a7ce2f",
+      "size": 2928
+    },
+    "src/ritm/platform/power.py": {
+      "sha256": "fa2b67a32977675eba463f8baf680f9426cb08e09281d6b9a30ea5ebc264434f",
+      "size": 4046
+    },
+    "src/ritm/qml/Appearance.qml": {
+      "sha256": "5015c3fb0fa26f8c07c4235ab6317dc7b91f91d4a53f2808e3e64f33881076a6",
+      "size": 5077
+    },
+    "src/ritm/qml/AssistantDialog.qml": {
+      "sha256": "4f0cc24283b9d89e679e7906bf2f8dbd647251fc2a0410fd12ec6bce8d393778",
+      "size": 34356
+    },
+    "src/ritm/qml/CalendarPane.qml": {
+      "sha256": "60749c83a7d464d7f6cdf84ebc9cbda40f89e23f659d8245c1459c71f4aff5a8",
+      "size": 28058
+    },
+    "src/ritm/qml/CompanionWindow.qml": {
+      "sha256": "c703dfa9b3eb84cb957887a586b2fd81900e890f70654d55b830ae446ad01121",
+      "size": 1774
+    },
+    "src/ritm/qml/ConnectionPane.qml": {
+      "sha256": "ca038e601fd23bf163c807f875d9583ab3ddaf6cc3e93ce5e0cd5377ef70292c",
+      "size": 7592
+    },
+    "src/ritm/qml/CopilotPane.qml": {
+      "sha256": "ec1547fda035966e6c6b5eaa9888c5a1830fd505b5951e984dda314e556252f8",
+      "size": 4897
+    },
+    "src/ritm/qml/DateTimeField.qml": {
+      "sha256": "bdd48965089ae365337633f9c0bbcae2fbc1228317d924d9b1b10add992cba2a",
+      "size": 12676
+    },
+    "src/ritm/qml/DayTimeline.qml": {
+      "sha256": "2dae165fd0fca7efc23da5a61eed9576f2287632bb64db187e4428faefe2bfd0",
+      "size": 10421
+    },
+    "src/ritm/qml/DialogVisitor.qml": {
+      "sha256": "7b377874231ad39115d3d048c868d52c5897d0aa6bf8732e75447a96c1b6029e",
+      "size": 1142
+    },
+    "src/ritm/qml/GardenPane.qml": {
+      "sha256": "1260a91ec372177e5619d4a7a1fcfa5089cc4d3b9818436265c8dcf5cc6fce89",
+      "size": 44531
+    },
+    "src/ritm/qml/GardenProgress.qml": {
+      "sha256": "c2a284fc9cad93ba746d12ae4a5bf00eaf26536b542852f855a4a1ab5b3fe4c5",
+      "size": 8663
+    },
+    "src/ritm/qml/GmailPane.qml": {
+      "sha256": "1362b18248845c1e00b53990f95f06a317208ffc62af0c81ea62321263cd383b",
+      "size": 12102
+    },
+    "src/ritm/qml/JungleCanopy.qml": {
+      "sha256": "4687b86f9d969b601afc1fa1a1c787705bb94ecb7e3ac12df418b97457929a2f",
+      "size": 7297
+    },
+    "src/ritm/qml/JungleRain.qml": {
+      "sha256": "1ac3821cdef6344a2c4ef4d87244782cd46857121ddcac76a93af9e158b3d29e",
+      "size": 3238
+    },
+    "src/ritm/qml/JungleWood.qml": {
+      "sha256": "14c2b5a509e3956eb7873e9f6314ef767b0259cfe1415078c859182254de8577",
+      "size": 597
+    },
+    "src/ritm/qml/LocalModelPane.qml": {
+      "sha256": "6a5cdbea094ca3f42ff8debd9219ed28cb388de38a08d958a8dc8a64744f73b0",
+      "size": 4202
+    },
+    "src/ritm/qml/MailProposalPane.qml": {
+      "sha256": "36691437ff9db61abdfc44cda462dbd400831fb321cac1b1ebd69cd522b73aad",
+      "size": 12993
+    },
+    "src/ritm/qml/Main.qml": {
+      "sha256": "c0ea7a57b8b987081cfb9998a0727fac85ba9621d55350fb34e0b819566539a1",
+      "size": 149686
+    },
+    "src/ritm/qml/MediaDialog.qml": {
+      "sha256": "fe1547c9de93ea4187bf58f7af380e58196bc62f556b692c591e0f07c2610b62",
+      "size": 5114
+    },
+    "src/ritm/qml/ObservatorySky.qml": {
+      "sha256": "85484b7508d3906e5c4520f17a34b41c8121d5fd0833a4473734ff4b54e29262",
+      "size": 4869
+    },
+    "src/ritm/qml/PlanningDialog.qml": {
+      "sha256": "0e73ba32ca1856a3999c91e5084fcc39fdb15a0b6df99912f7d02329344ddf24",
+      "size": 13206
+    },
+    "src/ritm/qml/PomodoroPane.qml": {
+      "sha256": "e0b2bcdf4313287e7a4e93fd7a9bd873968c16a6ba6fdc716a41bc1e928c7242",
+      "size": 11872
+    },
+    "src/ritm/qml/RitmButton.qml": {
+      "sha256": "62476c143b3ad63d603a132819b0bbb1d29a79f96ccf8605321fc69e4a9014e6",
+      "size": 1767
+    },
+    "src/ritm/qml/RitmCheckBox.qml": {
+      "sha256": "75250da58d04c42e179630ad0834b7ff869f441533979a030d68f8cf25743b8d",
+      "size": 2594
+    },
+    "src/ritm/qml/RitmComboBox.qml": {
+      "sha256": "d2b36e20adb5375c86e00193fdbd84b553f2fd07555eaee5063f0ccde89c6965",
+      "size": 3878
+    },
+    "src/ritm/qml/RitmControlBackground.qml": {
+      "sha256": "1843323175ea8ced98e3122a7077655a1d924a0fbfa327e85b644419e7e593a6",
+      "size": 3541
+    },
+    "src/ritm/qml/RitmDialog.qml": {
+      "sha256": "9a0cf095cbe5a3cab06603ff8868fa2de16806b6452ec0acd7ea8929f6bd8d5f",
+      "size": 2164
+    },
+    "src/ritm/qml/RitmDialogFooter.qml": {
+      "sha256": "5d75c9e608ac4cc5f5424aac9c5542bd2705e96906e1b5b0909d64be88951386",
+      "size": 262
+    },
+    "src/ritm/qml/RitmScrollView.qml": {
+      "sha256": "1c8c41670dfc6492fd1394a756561f93bf412b9fa75e542641e705080a8301ce",
+      "size": 473
+    },
+    "src/ritm/qml/RitmSpinBox.qml": {
+      "sha256": "4118f452005b95329929056f9b03a300c666d7f8f433abc5a56346f575d89109",
+      "size": 1721
+    },
+    "src/ritm/qml/RitmTextArea.qml": {
+      "sha256": "74a8452db1c017b1949b75788adb8ed5b7989b4543260ec90a2fb3dd4c28b70b",
+      "size": 626
+    },
+    "src/ritm/qml/RitmTextField.qml": {
+      "sha256": "94a2591ce0863278d4f5c3b5ff8daf2e454d7ea83ea7080d1471db4f962cc1cd",
+      "size": 1206
+    },
+    "src/ritm/qml/SkillPane.qml": {
+      "sha256": "17a998889e755a1122f88a0a2b56328fb011e0a71140396b6f0dcdf28faf9793",
+      "size": 6031
+    },
+    "src/ritm/qml/StatisticsPane.qml": {
+      "sha256": "c197bf7f4c1b51bb08c29dbb1579234cfa780be1bfa80c0331803b90c9885541",
+      "size": 7809
+    },
+    "src/ritm/qml/jungle/butterfly.png": {
+      "sha256": "1ce21e4f20abe2dea4303ee239172e611914842293a834057569a9aa907aae17",
+      "size": 34779
+    },
+    "src/ritm/qml/jungle/corner-fern.png": {
+      "sha256": "c138b68704a8f99f17004832947774f186d74fadc39b6e30080bce34df4750fc",
+      "size": 289031
+    },
+    "src/ritm/qml/jungle/dragonfly.png": {
+      "sha256": "0b3d7d299902e4f182f93b6db28e40af4b7db9113909c3c7a2b1dffb626de117",
+      "size": 27060
+    },
+    "src/ritm/qml/jungle/forest.jpg": {
+      "sha256": "ad94378f714d6fc99f6d03028b0b0b5da4a3514d6e91b84ed771e626706d7067",
+      "size": 236441
+    },
+    "src/ritm/qml/jungle/frog.png": {
+      "sha256": "b84c4be463e324eba4fbf375d084e9d29338c2a21fe7686c9592ec541fd45522",
+      "size": 179350
+    },
+    "src/ritm/qml/jungle/monkey.png": {
+      "sha256": "75f031340072d1517520209157b915d0289d33b96db31addd2095c36ce417611",
+      "size": 50892
+    },
+    "src/ritm/qml/jungle/wood.png": {
+      "sha256": "b9a195c5d3b964358bf0e4f4a4db655d82a86d65c598bc64f63f25773f880edb",
+      "size": 9113
+    },
+    "src/ritm/qml/observatory/saucer.png": {
+      "sha256": "133fa14ec73808df98659c86d91d7dd5b9e6dfbd5615622d87218276fd351c2e",
+      "size": 22955
+    },
+    "src/ritm/qml/observatory/sky.jpg": {
+      "sha256": "b4eec839486d092c425ad9e87df0eaee62e8e977196c5e41787192ab00a6e0e1",
+      "size": 68492
+    },
+    "src/ritm/qml/observatory/visitor.png": {
+      "sha256": "e1131a7d383f1431e28274591cce6424517eca4427ffcf9bd7e2f2cd65505366",
+      "size": 51029
+    },
+    "src/ritm/storage/__init__.py": {
+      "sha256": "d2498f9975ff41036593a11f2e0a576c5e6964f9ce379edfb374e39465d8bb34",
+      "size": 56
+    },
+    "src/ritm/storage/appearance.py": {
+      "sha256": "06b7057a53612207ceac349421fa5868c2a3dc72fd9e96cc85084cc1ddf933da",
+      "size": 2015
+    },
+    "src/ritm/storage/attachments.py": {
+      "sha256": "ff59085db8d07a7733243a022d261dc18ce49a56baefd927d50a75e6d823146d",
+      "size": 3646
+    },
+    "src/ritm/storage/backup.py": {
+      "sha256": "64501fef0f1c10cc1e7feda565672830b4bbbc1fbe4a19e1206ea4f1f017badf",
+      "size": 20503
+    },
+    "src/ritm/storage/calendar_archive.py": {
+      "sha256": "98d24decbbab6deb5aaa2ea2f2be37bd92ecc8bb48a4a21801fc0743a2090db3",
+      "size": 4362
+    },
+    "src/ritm/storage/chat_history.py": {
+      "sha256": "501a570d9229c87f8cb8314b2a87803f39b26b23c4bde92bdee2a4f253f6af30",
+      "size": 3769
+    },
+    "src/ritm/storage/codec.py": {
+      "sha256": "c3a3ba11aec07abe4c1d86eedda349a093849171157fe30f2463453d017c8551",
+      "size": 2410
+    },
+    "src/ritm/storage/companion.py": {
+      "sha256": "a00a53f331122fe92f164d18046f763907abcbe1fc7b0600e42e43abc20a3096",
+      "size": 3428
+    },
+    "src/ritm/storage/focus_settings.py": {
+      "sha256": "98baf095dd521a96ba1711b9b782bd2f3ddd21866b97a447c8f838a535a098b4",
+      "size": 1581
+    },
+    "src/ritm/storage/garden.py": {
+      "sha256": "6b8390ed0d20df4012ca778e76cf0d23f1ae467efba37a528e0fbbba6391decd",
+      "size": 30005
+    },
+    "src/ritm/storage/garden_source.py": {
+      "sha256": "0e1ee3b928d7563e3084934f73924e5242dd8c8b8630a22ff7ab345ea2a9b70f",
+      "size": 8403
+    },
+    "src/ritm/storage/garden_source_state.py": {
+      "sha256": "8c966ea4482228f225a3ad815f1bf5b308b10096048e047cab9c5464c42244eb",
+      "size": 3082
+    },
+    "src/ritm/storage/profile_backup.py": {
+      "sha256": "16def3881adacd586cbf3b1d527079f041f5a8726f206a6c0d8d4290db886b72",
+      "size": 18111
+    },
+    "src/ritm/storage/profile_guard.py": {
+      "sha256": "d828b0479b985032ae4059e6834d699f059499e4bb164566fdc50ffe8e879b0e",
+      "size": 1520
+    },
+    "src/ritm/storage/recurrence.py": {
+      "sha256": "dd5286c7521fe1e50aaa2a79dad5bb8ab0412e92ed0f091434bb5dc777de5289",
+      "size": 7351
+    },
+    "src/ritm/storage/skills.py": {
+      "sha256": "d43498cf0668f640a8b65e80e76c9d8a9453975f49365b1a38428d244210806f",
+      "size": 3161
+    },
+    "src/ritm/storage/sqlite.py": {
+      "sha256": "745808e343d9d5364a0d610becf3cacbc9dbb690ecede30a76e661c3f68ec5a8",
+      "size": 70469
+    },
+    "src/ritm/storage/sync_block_capture.py": {
+      "sha256": "574e8c171327279cb59bcf716d9f8f04a567c94df8a25aaf9a2ecd4262a2d08a",
+      "size": 4326
+    },
+    "src/ritm/storage/sync_block_prepare.py": {
+      "sha256": "34ebaf97311595b64b4d3499aa0ebaf12711b696c51ea4327e4ede55c13890b9",
+      "size": 10733
+    },
+    "src/ritm/storage/sync_capture.py": {
+      "sha256": "e6e9b29b6b80f5a4d35813a6b8b814a3d45de6dc73ebda4a046d6fb5dd0f83b5",
+      "size": 9400
+    },
+    "src/ritm/storage/sync_catalog_capture.py": {
+      "sha256": "a1102be5a01302cbf9211b747eaf20704a60c491d2dced4c2a805266e086c72f",
+      "size": 3094
+    },
+    "src/ritm/storage/sync_inbound.py": {
+      "sha256": "0e5c3e77eea05b9e0486a80ac424e4325b9466a7b7b93bf35e986bd54101aa94",
+      "size": 29567
+    },
+    "src/ritm/storage/sync_intents.py": {
+      "sha256": "ef11920b45a6b8e7b13e4fc7c2793487c713fef7d6e161ae00188e13d09ccb6f",
+      "size": 13661
+    },
+    "src/ritm/storage/sync_lifecycle.py": {
+      "sha256": "351f2f5270ca37254e7177be9a477c08f586714e8cdc51ec9feec1b41b380bae",
+      "size": 14993
+    },
+    "src/ritm/storage/sync_merge.py": {
+      "sha256": "d4cf06070d25d51d43631bbce2a905ce77b4653627c965d3d0e7e951a99a7d4a",
+      "size": 5150
+    },
+    "src/ritm/storage/sync_outbox.py": {
+      "sha256": "d8f4066089a9fdbd8f6ac0f9c10e80cb5a847137612d0339ee987dae8d81f12d",
+      "size": 18177
+    },
+    "src/ritm/storage/sync_prepare_loop.py": {
+      "sha256": "d42ff97bdd9a2ab6b02454aed41a78c0c8aeaced461d850ea4b58ff1c9f18000",
+      "size": 15758
+    },
+    "src/ritm/storage/sync_prepared.py": {
+      "sha256": "b1ff6a95f087e8515f6dd9e3a20de707260883d9a05a0a3decafd7bf5be18422",
+      "size": 17746
+    },
+    "src/ritm/storage/sync_regular_capture.py": {
+      "sha256": "8fbf91a2fbdc7ff0ecb7e9f182b1d5808c6b7c539bd5893ddcbe5f6acced32c3",
+      "size": 11657
+    },
+    "src/ritm/storage/sync_snapshot.py": {
+      "sha256": "af0990fac16bf7502d9c29d36b895dc694ec2c100c21685c26316621caebba7e",
+      "size": 8574
+    },
+    "src/ritm/storage/sync_source.py": {
+      "sha256": "d059b56a42dcbb574e7580b2739957cb6f1c566d4d4094ed70862624c49d24e8",
+      "size": 7600
+    },
+    "src/ritm/storage/working_hours.py": {
+      "sha256": "bd55126b6b12275cdcc5fd74b71507dc35615f93b8f75ba1e67a6e42bfc1e63d",
+      "size": 1247
+    },
+    "src/ritm/ui/__init__.py": {
+      "sha256": "20965be15a47585a1b3219c34ea8a6b6966d1f94901a1cdb36501fe03d09b40e",
+      "size": 69
+    },
+    "src/ritm/ui/assistant.py": {
+      "sha256": "aaf988a9ea2a362aeaa8eabd0f56af96da243f92e09e5fb13910bdc99f5c3d32",
+      "size": 24295
+    },
+    "src/ritm/ui/calendar.py": {
+      "sha256": "b3d272a5eb0afe37d0b8e0bd01972ed0a2c3dd8ba26a4d66ee120c18fda79165",
+      "size": 13056
+    },
+    "src/ritm/ui/connection.py": {
+      "sha256": "73b238170e3469ac96e635cf5db2c812d974122d8c93705bb534a0b41eb3758b",
+      "size": 9431
+    },
+    "src/ritm/ui/garden_archive.py": {
+      "sha256": "37366d407b4415c1f0f492ab8d9458258732df1266444c26e69b3fc1f6adc09e",
+      "size": 1065
+    },
+    "src/ritm/ui/garden_editor.py": {
+      "sha256": "a4e47107c124b983fb9c60424f6cdab3c650a3238980e4826ad3eb485c4a88cb",
+      "size": 3658
+    },
+    "src/ritm/ui/garden_export.py": {
+      "sha256": "2173f11dad2c399952bc9362cc13058281823f55eae5b084473f43112e988949",
+      "size": 5649
+    },
+    "src/ritm/ui/garden_scene.py": {
+      "sha256": "68fd9437fdf9b603f4ec0a239eff36a7a6e5a5e221b354338cf5cd1e805c09c4",
+      "size": 3952
+    },
+    "src/ritm/ui/gmail.py": {
+      "sha256": "03d8eb3424dd16bd4a9772a3e8b80d506eda6976b6d29c8646ce9cf27ce3f722",
+      "size": 7156
+    },
+    "src/ritm/ui/mail_assistant.py": {
+      "sha256": "f9c2eef6f3f78b5f6493d25cfc4be37455654c8722c6459fadf0e7c7a119eba3",
+      "size": 12686
+    },
+    "src/ritm/ui/media.py": {
+      "sha256": "71bee4f705608ddeefbfcf5a6a0ca803ce07bfbba18e6d83980267b762454dfa",
+      "size": 4637
+    },
+    "src/ritm/ui/planning.py": {
+      "sha256": "d2171c3d8e22eded1c363654cbf34e090334208a7b7586978001306077340bbe",
+      "size": 11879
+    },
+    "src/ritm/ui/skills.py": {
+      "sha256": "0191765f1dbc998eb7509ffb6c9dca320a1e0855cb6e9b6f6c3fa5338dc3a8e6",
+      "size": 4058
+    },
+    "src/ritm/ui/tasks.py": {
+      "sha256": "89d083e933aeeb1e0eb2a4e3387d681d7f67195607fdce5c4954fb61003818ba",
+      "size": 78774
+    },
+    "src/ritm/ui/updates.py": {
+      "sha256": "e86e6dad55359f6cdfbaaa86d8e8b82be29bd31f157238b75f2e38149bccf915",
+      "size": 4976
+    },
+    "tests/fixtures/sync_operations/README.md": {
+      "sha256": "b8aed934218c8178996cd99631586a0d2db4e1935a2cffaa041a49dca62b1d11",
+      "size": 565
+    },
+    "tests/fixtures/sync_operations/v1/delete_task.json": {
+      "sha256": "b7785a7b8bf04bcc9b14263229d960658aa24c8f0b99869ac9f14c66b6d81f7d",
+      "size": 335
+    },
+    "tests/fixtures/sync_operations/v1/delete_task_receipt.json": {
+      "sha256": "bd8a6b5177a1c63454c7fec07194958803529a5f1e23b1a5a65cd1a62501b085",
+      "size": 337
+    },
+    "tests/fixtures/sync_operations/v1/put_task.json": {
+      "sha256": "45b1d663071a1ba56014bed1a86bee91e5d91ed9a0a0f935b6f3f4326e676495",
+      "size": 1065
+    },
+    "tests/fixtures/sync_operations/v1/put_task_receipt.json": {
+      "sha256": "d3636fcc732ac8edf56ac00f8d3fd35338f2c9461c25c53dee6beb74ab8eba07",
+      "size": 352
+    },
+    "tests/fixtures/sync_operations/v1/rollover_regular.json": {
+      "sha256": "a5b2641ae00a863adc0afb374a2b9ed05dbfdfe1d5830fd801158c12bf7dd6ab",
+      "size": 1158
+    },
+    "tests/fixtures/sync_operations/v1/rollover_regular_receipt.json": {
+      "sha256": "7c40f7d67c59f7cd6564381dc383bda1f7de4d3738e6d47791c0fed106f750e3",
+      "size": 337
+    },
+    "tests/fixtures/sync_operations/v1/stop_regular.json": {
+      "sha256": "edb4cac83cc0f025f5105ab9820209dad03cb7fa80aa9df90008f6fb166aec5a",
+      "size": 344
+    },
+    "tests/fixtures/sync_operations/v1/stop_regular_receipt.json": {
+      "sha256": "72ca4f4613e6c1a8fb00a9658cfee468b9a6ebee5586cc1164c520783b77a4e7",
+      "size": 337
+    },
+    "tests/fixtures/sync_pages/README.md": {
+      "sha256": "ec842b64e11cb2402666aec75322ef8e4495321edb78bc9ee761d8f8a1146352",
+      "size": 963
+    },
+    "tests/fixtures/sync_pages/v1/empty.json": {
+      "sha256": "a4a4c34bf172809690da3a3a5d2f749acabdb4b631151ef4b65c185833cae018",
+      "size": 240
+    },
+    "tests/fixtures/sync_pages/v1/first.json": {
+      "sha256": "0f395d9300f5a1ea37d48e945d6c03618c0bc3a4b82c9fcef9b6f9b7ca7bf2ef",
+      "size": 1165
+    },
+    "tests/fixtures/sync_pages/v1/last.json": {
+      "sha256": "0849c837243884c2eacdb56a4b1c7694046708217eaac98942a1ed5c563c3310",
+      "size": 886
+    },
+    "tests/fixtures/sync_pages/v1/regular_history.json": {
+      "sha256": "f875fa42820b265d4b35a72c5c688b1513310966d3af04bcf39fe3910a266538",
+      "size": 2319
+    },
+    "tests/garden_support.py": {
+      "sha256": "61e04bc3a8c29132321c3d5c23aea82ee2686e8f7719bb82f43fd3ada9354f98",
+      "size": 1164
+    },
+    "tests/gui_support.py": {
+      "sha256": "b9b777c1d759cdbb4fae9271f2d146c9eef443b0cb84ad07285697cffb2d653b",
+      "size": 8483
+    },
+    "tests/migration_support.py": {
+      "sha256": "f6359b2e02a24ac88ada64e4d62adfd2212617ccdcd82ef18fdae62843a59fff",
+      "size": 1520
+    },
+    "tests/test_appearance.py": {
+      "sha256": "739e330ea762e757106ccc32c482056712a16c85a66f380aa20d215ce774a23d",
+      "size": 3720
+    },
+    "tests/test_assistant_drafts.py": {
+      "sha256": "8c2fbd52cfaa9ef650818271b70dd493c23c759e705712634d75cd9f24f9873b",
+      "size": 9745
+    },
+    "tests/test_assistant_prompt.py": {
+      "sha256": "8ae108d239afca357d90fc7e18ab8609a5821756a75e33b0d776a3eafd2b7b4e",
+      "size": 2905
+    },
+    "tests/test_attachments.py": {
+      "sha256": "b350436f4c5dd2115ef69879e9fff9eee6cfe0fd2c77f05eb8d508aa35806d27",
+      "size": 7862
+    },
+    "tests/test_backup.py": {
+      "sha256": "647556965003a4cba7c74ea98fb7f2dd0274202500b32347983dd4a1d1326997",
+      "size": 7345
+    },
+    "tests/test_calendar_archive.py": {
+      "sha256": "394ee6ffba9e49045796d9d6f78712786087166c3372c1d11899509d2b610ce9",
+      "size": 4831
+    },
+    "tests/test_calendar_blocks.py": {
+      "sha256": "3fc6aaa47f5342b05b01b4fbaccd3a7db60404099af3340e6df7af2765d3bb2b",
+      "size": 16273
+    },
+    "tests/test_calendar_drag.py": {
+      "sha256": "c7993247665a7f8456d045e7a7b079134f700cdae14e6c2535cd5834bc5df589",
+      "size": 7798
+    },
+    "tests/test_calendar_events.py": {
+      "sha256": "012e86932801c6c19b9ace9c8512d16da6971754d2b502826d085dd1ba8690ce",
+      "size": 8539
+    },
+    "tests/test_calendar_ui.py": {
+      "sha256": "6dca8f693dacaa7f37150b3e2306ae1f45aade86756633faa8229abe335d1b42",
+      "size": 5038
+    },
+    "tests/test_chat_history.py": {
+      "sha256": "b32e348e727da4dd5494a1fccd08eb7f406c6d3d95022c5f4124f08afbe13ee5",
+      "size": 4332
+    },
+    "tests/test_chatgpt.py": {
+      "sha256": "d5c1369f602a4efe0305e92f4a8c0853751bf11702bdf0a9e237a708d1db03b0",
+      "size": 16855
+    },
+    "tests/test_companion.py": {
+      "sha256": "189b27a6bc85c1c594ea5d4d679e55af10c0b5b645369ec759de4156a9c05dc4",
+      "size": 3777
+    },
+    "tests/test_companion_animation.py": {
+      "sha256": "b7452c5d4d4d74a740146e9ec2b937f7454f7225ce8a2281f3dff35774ca7e40",
+      "size": 2700
+    },
+    "tests/test_companion_reactions.py": {
+      "sha256": "e83a82b62166ecf5ca759488c93d38209a0449433da1f8e604fda871190d4bd1",
+      "size": 5993
+    },
+    "tests/test_companion_shutdown.py": {
+      "sha256": "dc39c73934582fd23c4aa878a2a83776e3c7c71a4e229a3cfc59b39b41c8bee3",
+      "size": 2004
+    },
+    "tests/test_copilot.py": {
+      "sha256": "bfb7438306d2ec4269e874c34879bb18b83474ba58e0d25745ddb4f7657e3f1e",
+      "size": 8451
+    },
+    "tests/test_copilot_account.py": {
+      "sha256": "b0f2668f07ff734f5b631001fe0701356dd534288947145456d51b357a907a81",
+      "size": 6621
+    },
+    "tests/test_copilot_sdk.py": {
+      "sha256": "cdb2fbf904e3f0c38c56e1d05288be4ef5c7d83113bc70d6a6e1074b996c8c9e",
+      "size": 1608
+    },
+    "tests/test_copilot_ui.py": {
+      "sha256": "79a0d54bec663353bc9988656b14a7be0e14e37d0deba62abab698f28f20b348",
+      "size": 833
+    },
+    "tests/test_desktop.py": {
+      "sha256": "992cb2a157c374a2571d8cd58feda53ded217ad303adb0c4686010a0b796bfe6",
+      "size": 3785
+    },
+    "tests/test_dusk.py": {
+      "sha256": "470ff49b0f99ff172603439e13a8ebd24a88b2718b48f88928d47e738408f634",
+      "size": 1411
+    },
+    "tests/test_file_context.py": {
+      "sha256": "bf5c4b6a2d9fe2d71eee9b35b537862c69660602fbe1eec1d78aa5c17d5756fe",
+      "size": 8342
+    },
+    "tests/test_focus.py": {
+      "sha256": "d59d8990eb5591795a0c07e30fc59d7a3e8a10c7c71fc4a0b94ab06ed7da573f",
+      "size": 9592
+    },
+    "tests/test_focus_settings.py": {
+      "sha256": "b60cba59a77027f57061fa9925b53210d0e50fbc1af297dbdc3d8461ed319763",
+      "size": 2386
+    },
+    "tests/test_focus_stability.py": {
+      "sha256": "873ac7fa279ce62133e8f06c064c25a7b25ba9fd21fd06e8998b84063a5383be",
+      "size": 1083
+    },
+    "tests/test_garden.py": {
+      "sha256": "4224da0d6647e9ee23f781f272d238b029522382b9c395067526244401dcb7b8",
+      "size": 15446
+    },
+    "tests/test_garden_achievements.py": {
+      "sha256": "53186e52772fce6828b19385637f0348da22263635ff9b61ae7f46e6ffe00ea1",
+      "size": 16497
+    },
+    "tests/test_garden_archive.py": {
+      "sha256": "05f1be527b8e589f8f031c397a09f169cfeed56ad787665fd81264e473389b62",
+      "size": 7370
+    },
+    "tests/test_garden_archive_storage.py": {
+      "sha256": "03b4dd427063de82e74ad63e8d8035ac3a0760d4dbbbfb2536c45dcdde66f77d",
+      "size": 10777
+    },
+    "tests/test_garden_archive_ui.py": {
+      "sha256": "67b1732f0d71d8916f618ea855ab64d80ee10ac8e50d0a00276a881f277f4b8b",
+      "size": 2014
+    },
+    "tests/test_garden_editor.py": {
+      "sha256": "1515ebdc8e47f4149790000d3898b8e43a3ecc40f431166bb447ec10ef20ece4",
+      "size": 5186
+    },
+    "tests/test_garden_events.py": {
+      "sha256": "711f2234f4ff85ec570501acd5e452e37850f92589a7cecc4e5b37fd7bc4e602",
+      "size": 16296
+    },
+    "tests/test_garden_export.py": {
+      "sha256": "ae82da16057bc776ef16812a678f934c0c542d232e966930e880e4de112030ce",
+      "size": 5688
+    },
+    "tests/test_garden_month.py": {
+      "sha256": "3d6d9b068d95341b1c056bf5bde29d184dca305c9a812bc54cb6b647b00ec1fe",
+      "size": 7412
+    },
+    "tests/test_garden_payments.py": {
+      "sha256": "0f68b43970d85ec681cc57e0e2f8997355eca8ca02d84a73860e37b5909b893b",
+      "size": 17871
+    },
+    "tests/test_garden_progress.py": {
+      "sha256": "fd406487699a77e68f04c7b1ac700ebd8880ea8aa89db8bbaa4581ca918b9698",
+      "size": 3026
+    },
+    "tests/test_garden_rewards.py": {
+      "sha256": "e8bfaba3adfcba7f225a2aed9525ce85d5b34be3c5d9c1dbcbecefb6bafd9d6c",
+      "size": 13812
+    },
+    "tests/test_garden_runtime.py": {
+      "sha256": "d04e9a536aa7c47fcd006eea93e2893ba5b164776e609322ccc7aaeb8243ebae",
+      "size": 9099
+    },
+    "tests/test_garden_scene.py": {
+      "sha256": "5c14a5cc0b1599dc4de1553b18a7979023190c27ffd6b01be142c6658a2bb11d",
+      "size": 12835
+    },
+    "tests/test_gmail.py": {
+      "sha256": "61a1a84178cb0848df7e0668031eabd1ecd7fc070ea8e21ac9c0a274bc340fc2",
+      "size": 12247
+    },
+    "tests/test_google_auth.py": {
+      "sha256": "9f085e64027e83b1e5d357fd73273a696538a20b3deea5dc68f209c6c69d02db",
+      "size": 10439
+    },
+    "tests/test_mail_assistant.py": {
+      "sha256": "1015106e9c497079f92fe0d53407cb61ae5ea5f53180bbb6885bca35f75510c4",
+      "size": 5648
+    },
+    "tests/test_mail_proposals.py": {
+      "sha256": "1a8a333646f02cab1d8a9afd702933b4f4e92475692e8f4dcda06a4fba6646b6",
+      "size": 15414
+    },
+    "tests/test_media.py": {
+      "sha256": "d720a6156252323517d8fb0785a6aa7b8042fe74e8b6e296166625d555883da8",
+      "size": 8925
+    },
+    "tests/test_ollama.py": {
+      "sha256": "4f8af5a34d889cf4f52b6b93c6901514a2d52d0101f9feefcf1bfad48cb6a124",
+      "size": 6480
+    },
+    "tests/test_ollama_http.py": {
+      "sha256": "6e77a5b7010f916d50f2f885ba7dc0d019c30fba03053fe7772ea07a0d8775e7",
+      "size": 3851
+    },
+    "tests/test_ollama_ui.py": {
+      "sha256": "5aee1c59a9f823882ca98cf4e813bb10b90f8e69b49a3944966f0f28a80cd034",
+      "size": 828
+    },
+    "tests/test_planning.py": {
+      "sha256": "e197f6c711cac29cbd89cdef807a7451964e9820cb515d27ab51e2f64a25a591",
+      "size": 11686
+    },
+    "tests/test_pomodoro.py": {
+      "sha256": "0f567b090a6eb1d9da8c8d80d48cd731ecd40971c7585e1ddfa45566ddc29df9",
+      "size": 11469
+    },
+    "tests/test_profile_backup.py": {
+      "sha256": "0fb8e6423964553207bdb4aea3ea422ee20b833dc56314dd0ea7a66bad5eafb1",
+      "size": 30037
+    },
+    "tests/test_recurrence.py": {
+      "sha256": "793be5c79e632fe53d3b49792d3cbafea11fba112801319dde2aeaa57291bd6b",
+      "size": 8602
+    },
+    "tests/test_release_inputs.py": {
+      "sha256": "fd57fff504221eaaeaba21f0f91d2bd5c20bf3b76b5e869677976c3746f29270",
+      "size": 12213
+    },
+    "tests/test_skills.py": {
+      "sha256": "5eb4c1e31b3f41cddd1e054bc3bec15d693c26c876d2223b2cf12e3ee1725cd0",
+      "size": 6122
+    },
+    "tests/test_sqlite_store.py": {
+      "sha256": "a341c998ff020b90809af1a8a7851457cda6f8bc4937200d78e62254582acbf2",
+      "size": 5392
+    },
+    "tests/test_startup.py": {
+      "sha256": "633ad4165a6c2fa976baf5eeda226acada9f09b36a326c2f7538f1e66382de7d",
+      "size": 1416
+    },
+    "tests/test_task_completion.py": {
+      "sha256": "7c573a184248190fe361b8fe04b5e3b1510dd638d3cba78ed93d79a6692e32cd",
+      "size": 8012
+    },
+    "tests/test_task_model.py": {
+      "sha256": "fd93cf66a4acf870377f83f47b83c8532cb6ee7b4ecb71f3a67995be0464370e",
+      "size": 2889
+    },
+    "tests/test_task_navigation.py": {
+      "sha256": "64783a5e3fe89d32bb6cd07f3cc8d3ff050de0e675b8cf03ec4812203a69e2b8",
+      "size": 11647
+    },
+    "tests/test_task_ui.py": {
+      "sha256": "8dd7b9d3613bea505ba16666dd744f18a77b1b6e7009550c56c2401bf42edaad",
+      "size": 5004
+    },
+    "tests/test_task_updates.py": {
+      "sha256": "012dd0c3c6929a05a42a132b11d215f94e94dab5bdaa5b85c7e084faaca6e69a",
+      "size": 8514
+    },
+    "tests/test_task_weights.py": {
+      "sha256": "59297c87d27f814087c7694cc2871aa728c469a29879089dced25d2915e2988e",
+      "size": 7408
+    },
+    "tests/test_trash_cleanup.py": {
+      "sha256": "48d27bbb36c752e488c38147c4a1d08eceb7609b6df99cc70914a7d1645a6798",
+      "size": 9209
+    },
+    "tests/test_ui_fixes.py": {
+      "sha256": "1546e9a09947bfa36a5ff8b2973ab96f4cab740793e9b1468caf510ad97c5e25",
+      "size": 1585
+    },
+    "tests/test_updates.py": {
+      "sha256": "3df009a9cedc52705b84c2b5b0e9102c81ac88826ac49093675f7a4cde62794d",
+      "size": 5307
+    },
+    "tests/test_weekly_statistics.py": {
+      "sha256": "0974c3ef4fc2cdae911e4320a790f9be2b3029363d748a10a43bdbfe0e4d1b1b",
+      "size": 6304
+    },
+    "tests/ui_appearance_scenario.py": {
+      "sha256": "9c48207a07ec223070e55a477d6d4231d25b1e2d155b2de691983e9c0fc88ede",
+      "size": 10677
+    },
+    "tests/ui_assistant_scenario.py": {
+      "sha256": "c7ce326e532cae998bd5340f93cc04998499f7b4fd9aab83f4ffa53ef8375bcd",
+      "size": 7529
+    },
+    "tests/ui_attachments_scenario.py": {
+      "sha256": "5840f661f9132a9d927573b248e439bcd0512c17ac44da4073176b3bc1d9b743",
+      "size": 4584
+    },
+    "tests/ui_backup_scenario.py": {
+      "sha256": "800bca0f7dc4732029bbf18ad4883996ede99ea7eb480f3506ecff960dabda48",
+      "size": 3131
+    },
+    "tests/ui_calendar_scenario.py": {
+      "sha256": "dbfe2b8e9baf15f2c2eab608e7f87b86f9e3ec31d63395daf161e3a5325b5482",
+      "size": 5270
+    },
+    "tests/ui_chat_scenario.py": {
+      "sha256": "dea047acaf721c8f1b8dc3351e7821b8b0ce96392516a416cdd729e2adde25ab",
+      "size": 5687
+    },
+    "tests/ui_companion_scenario.py": {
+      "sha256": "de601315b097fd047a31db4638066654eeb00069c546944a2d9cb0878e04318e",
+      "size": 6937
+    },
+    "tests/ui_connection_scenario.py": {
+      "sha256": "294d793ed5fbb91903b67cb88135816a6e8d5d983988e32bc3ae7f2262985dbb",
+      "size": 4517
+    },
+    "tests/ui_copilot_scenario.py": {
+      "sha256": "142e333c71f2a1093d554e1276cb915cd9fbc1f4cca87f994867871f579c3faf",
+      "size": 6182
+    },
+    "tests/ui_desktop_scenario.py": {
+      "sha256": "72b349a1b871c41f440a9787605b085b183fcfa3bda9778344de9a177b64c0b2",
+      "size": 4564
+    },
+    "tests/ui_drag_scenario.py": {
+      "sha256": "aaf0f372a24c62cfb31c28d0408df41e319c0cd3a2ee69e697405f948c4ffd92",
+      "size": 5157
+    },
+    "tests/ui_dusk_scenario.py": {
+      "sha256": "b714a840d22fe93f628f530d84f6da1f22de1b75227831c768d53167f82bf80f",
+      "size": 9043
+    },
+    "tests/ui_event_scenario.py": {
+      "sha256": "b39f8c3ae597b6c028feeab2ed17611ec008ec47786f2dc49edc98daa435f282",
+      "size": 5127
+    },
+    "tests/ui_file_context_scenario.py": {
+      "sha256": "8a28d30fef18ba061f55283010f3cd572914499879afaff6e6dcf758043f3c70",
+      "size": 4702
+    },
+    "tests/ui_fixes_scenario.py": {
+      "sha256": "3afdd9ac2c6b87380de8e8a77c547b8d29660bfebe844879e2de3e460d48de11",
+      "size": 2694
+    },
+    "tests/ui_focus_scenario.py": {
+      "sha256": "f4993ab6c136ef08d9df9b0b9a4eff6a9e5f6579e186410ca658998be58b715a",
+      "size": 4547
+    },
+    "tests/ui_focus_settings_scenario.py": {
+      "sha256": "ba85c8c625cf07d6e2cb11b7927c91c72aea27a2b39a23e2cb6aa37440143973",
+      "size": 4791
+    },
+    "tests/ui_focus_stability_scenario.py": {
+      "sha256": "c8077ea7c8ffbb147ab36de102c3857642159882ba1f73e06484d4be4d8416a8",
+      "size": 5625
+    },
+    "tests/ui_fullscreen_probe.py": {
+      "sha256": "218ee3ae63351b1f6e7b019fb0f2425ab76b728e8ccf7d3eae7e545f55b55820",
+      "size": 1638
+    },
+    "tests/ui_garden_archive_scenario.py": {
+      "sha256": "c2c49205715efa0d9a80e5ff462aa1af490ca711202414398c698d2e6ae0cb6d",
+      "size": 7969
+    },
+    "tests/ui_garden_editor_scenario.py": {
+      "sha256": "41b143b799d88e31eee8fd753022f76206b6f1148e22f8f804b3f800debc3bfd",
+      "size": 13381
+    },
+    "tests/ui_garden_export_scenario.py": {
+      "sha256": "a9dcb4d96deaa75dd48b156a64df994fd0b70891008876b1de5060da621b94aa",
+      "size": 6035
+    },
+    "tests/ui_garden_month_scenario.py": {
+      "sha256": "f4818dc90d9efbab01b27844827dd96a9ae5aedc1087dc140b91c15fce850bb4",
+      "size": 3398
+    },
+    "tests/ui_garden_progress_scenario.py": {
+      "sha256": "559f3b3eb0dcf72af157b7eeec5be96c9299cc2013080e0c2df720e890c07621",
+      "size": 6115
+    },
+    "tests/ui_garden_runtime_scenario.py": {
+      "sha256": "0476f2475d9645f2fb243b87951513f89ef6a95ba9c635db8a99e11dacb38bf6",
+      "size": 10275
+    },
+    "tests/ui_gmail_scenario.py": {
+      "sha256": "5684b2cc4dd6f911511702d0ab2675233227db5a50a84993899951d5ead7b2b9",
+      "size": 5869
+    },
+    "tests/ui_graphite_layout_scenario.py": {
+      "sha256": "a879fbf022f136f511d5bb86b04e18aa136bf0950f21aaa104ec6854c5d6f052",
+      "size": 11520
+    },
+    "tests/ui_mail_assistant_scenario.py": {
+      "sha256": "0e06de504a1deee11cd44c9a01a18220f00d36b3162800a5535e9c4b9dc19f0c",
+      "size": 12270
+    },
+    "tests/ui_media_scenario.py": {
+      "sha256": "e4d838e231888d8bff8fd4981fab1fec15151a9745aa3aaeed021cccf654b667",
+      "size": 8157
+    },
+    "tests/ui_navigation_scenario.py": {
+      "sha256": "14de320aeeaf6683cd118a9f4cf8774fe3b38b9a4d35b98d0d2608548589f6be",
+      "size": 6173
+    },
+    "tests/ui_ollama_scenario.py": {
+      "sha256": "354205cc3597c152f7856386f0771b4bdfad1f0fcfd857dc8b4ea0d060e01c67",
+      "size": 5751
+    },
+    "tests/ui_paired_backup_scenario.py": {
+      "sha256": "8d8b266967a2096e7e410492769417316c77c793e006c96cbe3a3cf7b198dd16",
+      "size": 2561
+    },
+    "tests/ui_picker_scenario.py": {
+      "sha256": "7f1edcb51cb9630aaaf6358cbe777879b49e978013e778f3fad6cd1c65d874a4",
+      "size": 5215
+    },
+    "tests/ui_planning_scenario.py": {
+      "sha256": "691de06684f1cb7e350a6c2d5f7e5fb4022e7921a112b39b00793e3dd414ea1c",
+      "size": 9119
+    },
+    "tests/ui_pomodoro_scenario.py": {
+      "sha256": "63b483a449b4d1adc7b282d90656fa24d3f36ce95a89cf25f20d98b1a1ad2a6d",
+      "size": 5533
+    },
+    "tests/ui_power_scenario.py": {
+      "sha256": "3be4bbe2b831b5cddb733d72c7cdf294db460a052991d91931b6248ff7bdb7e8",
+      "size": 3730
+    },
+    "tests/ui_reactions_scenario.py": {
+      "sha256": "8f11623558309064b0b245e670695b799ade4fc780128ac30dc5c5e1b5298d59",
+      "size": 7711
+    },
+    "tests/ui_recurrence_scenario.py": {
+      "sha256": "03b4a0a16babbfd0f06287057c547672d57b2a9662eeebff4baabaa36f87d56a",
+      "size": 5335
+    },
+    "tests/ui_scenario.py": {
+      "sha256": "4912bd94c32247e9082c147ee8bc23531b35b16bb013f6c3bfa0964749a68909",
+      "size": 6721
+    },
+    "tests/ui_skills_scenario.py": {
+      "sha256": "6aee9dcd6be90a3dd46ee9048021a87e2211978ddeb0611c6410150e4cade529",
+      "size": 8854
+    },
+    "tests/ui_statistics_scenario.py": {
+      "sha256": "8def904bc535ffc332924ec96b221fea18948220183dad3b260a7c7c26815b6b",
+      "size": 2690
+    },
+    "tests/ui_task_updates_scenario.py": {
+      "sha256": "ea4577ea7cbf3d29bcc1e126e38e2d1171c7f489c6ed8df5702755dfa4f60b7f",
+      "size": 10171
+    },
+    "tests/ui_trash_cleanup_scenario.py": {
+      "sha256": "64cddc6cb64ff74034c6b9826551f5179631e93c0bd070243ec619a852ab1468",
+      "size": 2295
+    },
+    "tests/ui_updates_scenario.py": {
+      "sha256": "476e707f027d3ce223f3becd56dc23a722b6cee7d6548caf8157d27afa00f314",
+      "size": 1560
+    },
+    "uv.lock": {
+      "sha256": "3da54e2d9dc6601cd1dca1e21dc13d9bfe9c53c93db62dc6a99647bf3c8c2993",
+      "size": 71313
+    }
+  }
+}
