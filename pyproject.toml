@@ -5,6 +5,8 @@ build-backend = "hatchling.build"
 [project]
 name = "project-ritm"
 dynamic = ["version"]
+license = "MIT"
+license-files = ["LICENSE"]
 description = "Личный планировщик задач и времени на PySide6 и QML"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -25,9 +27,9 @@ copilot = [
 ]
 
 [dependency-groups]
-dev = ["pytest>=8,<10", "ruff>=0.14,<1"]
 packaging = [
     "Nuitka>=4.2,<4.3",
+    "packaging>=26,<27",
     "ordered-set>=4.1,<5",
     "zstandard>=0.23,<1",
     "patchelf>=0.17,<1; sys_platform == 'linux'",
@@ -54,10 +56,6 @@ packages = ["src/ritm"]
 
 [tool.hatch.version]
 path = "src/ritm/__init__.py"
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-ra"
 
 [tool.ruff]
 target-version = "py312"

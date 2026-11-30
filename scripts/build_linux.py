@@ -40,6 +40,12 @@ def finalize_payload(prepared, output):
                 if target.exists() and digest(target) != digest(source):
                     raise ValueError(f"Несовпадающий файл в результате компиляции: {target.name}")
                 copy_file(source, target)
+    for name in ("install_launcher.py", "install_linux.py"):
+        installer = prepared / "build-info/scripts" / name
+        if installer.is_file():
+            copy_file(installer, output / name)
+    if (prepared / "LICENSE").is_file():
+        copy_file(prepared / "LICENSE", output / "LICENSE")
     copy_file(prepared / "inputs.json", output / "build-inputs.json")
     required = {
         rel.removeprefix("src/"): data
@@ -74,7 +80,10 @@ def finalize_payload(prepared, output):
             or re.search(r"\.(db|sqlite3?|pem|key|pyc)(-(wal|shm))?$", path.name, re.I)
         ):
             raise ValueError("Запрещённый файл в составе поставки")
-    if any(path.is_file() for path in output.rglob("*.py")):
+    if any(
+        path.is_file() and path not in {output / "install_launcher.py", output / "install_linux.py"}
+        for path in output.rglob("*.py")
+    ):
         raise ValueError("В standalone остались исходники Python")
 
 

@@ -17,6 +17,19 @@ from ritm.domain.weights import initialize_weights
 from ritm.storage.attachments import managed_attachment_path
 from ritm.storage.calendar_archive import CALENDAR_ARCHIVE_OBJECTS
 from ritm.storage.codec import decode_task
+from ritm.storage.database_compat import (
+    BLOCK_CAPTURE_OBJECTS,
+    CAPTURE_OBJECTS,
+    INBOUND_OBJECTS,
+    LIFECYCLE_OBJECTS,
+    OUTBOX_OBJECTS,
+    PREPARED_OBJECTS,
+    REGULAR_CAPTURE_OBJECTS,
+    REGULAR_CAPTURE_SCHEMA_V18,
+    SNAPSHOT_OBJECTS,
+    SYNC_OBJECTS,
+    sanitize_legacy_metadata,
+)
 from ritm.storage.profile_backup import (
     GARDEN,
     PAIR_FORMAT,
@@ -26,25 +39,14 @@ from ritm.storage.profile_backup import (
     validate_garden,
     validate_pair,
 )
-from ritm.storage.profile_backup import (
-    recover_profile as recover_profile,
-)
+from ritm.storage.profile_backup import recover_profile as recover_profile
 from ritm.storage.profile_guard import ensure_profile_available
 from ritm.storage.sqlite import APPLICATION_ID, SCHEMA_VERSION, TaskStore
-from ritm.storage.sync_block_capture import BLOCK_CAPTURE_OBJECTS
-from ritm.storage.sync_capture import CAPTURE_OBJECTS
-from ritm.storage.sync_inbound import INBOUND_OBJECTS
-from ritm.storage.sync_intents import SYNC_OBJECTS, sanitize_sync_backup
-from ritm.storage.sync_lifecycle import LIFECYCLE_OBJECTS
-from ritm.storage.sync_outbox import OUTBOX_OBJECTS
-from ritm.storage.sync_prepared import PREPARED_OBJECTS
-from ritm.storage.sync_regular_capture import REGULAR_CAPTURE_OBJECTS, REGULAR_CAPTURE_SCHEMA_V18
-from ritm.storage.sync_snapshot import SNAPSHOT_OBJECTS
 
 DATABASE = "tasks.sqlite3"
 MANIFEST = "manifest.json"
 FORMAT = "ritm-profile-1"
-AUTO_NAME = re.compile(r"ritm-auto-(\d{4}-\d{2}-\d{2})-([a-f0-9]{32})\.zip")
+AUTO_NAME = re.compile("ritm-auto-(\\d{4}-\\d{2}-\\d{2})-([a-f0-9]{32})\\.zip")
 CHUNK_SIZE = 1024 * 1024
 
 
@@ -75,6 +77,7 @@ def _write_profile_text(path: Path, content: str):
             stream.write(content.encode())
             stream.flush()
             os.fsync(stream.fileno())
+            stream.close()
             os.replace(temporary, path)
         finally:
             temporary.unlink(missing_ok=True)
@@ -132,11 +135,11 @@ def _manifest(archive: ZipFile) -> tuple[dict, str]:
         not isinstance(record, dict)
         or record.get("format") not in (FORMAT, PAIR_FORMAT)
         or record.get("kind") not in ("auto", "manual")
-        or not isinstance(record.get("files"), dict)
-        or datetime.fromisoformat(record["created"]).utcoffset() is None
+        or (not isinstance(record.get("files"), dict))
+        or (datetime.fromisoformat(record["created"]).utcoffset() is None)
     ):
         raise ValueError("Неизвестный формат резервной копии")
-    return record, hashlib.sha256(content).hexdigest()
+    return (record, hashlib.sha256(content).hexdigest())
 
 
 def create_backup(
@@ -160,7 +163,7 @@ def _create_backup(profile, folder, now, *, automatic_id=None):
         snapshot = directory / DATABASE
         has_garden = snapshot_databases(profile, directory)
         files = _file_paths(profile, _validate_database(snapshot))
-        sanitize_sync_backup(snapshot)
+        sanitize_legacy_metadata(snapshot)
         files[DATABASE] = snapshot
         pair = None
         if has_garden:
@@ -220,7 +223,7 @@ def daily_backup(profile: Path, folder: Path, now: datetime):
         _write_profile_text(profile_id, uuid4().hex)
     identifier = UUID(profile_id.read_text(encoding="utf-8")).hex
     expected = folder / f"ritm-auto-{day}-{identifier}.zip"
-    if not expected.exists() and not expected.is_symlink():
+    if not expected.exists() and (not expected.is_symlink()):
         create_backup(profile, folder, now, automatic_id=identifier)
     elif not _recognized_daily(expected, identifier):
         raise ValueError("Имя ежедневной копии уже занято другим файлом")
@@ -239,7 +242,7 @@ def daily_backup(profile: Path, folder: Path, now: datetime):
 
 def _recognized_daily(path: Path, identifier: str) -> bool:
     match = AUTO_NAME.fullmatch(path.name)
-    if match is None or match[2] != identifier or path.is_symlink() or not path.is_file():
+    if match is None or match[2] != identifier or path.is_symlink() or (not path.is_file()):
         return False
     try:
         with ZipFile(path) as archive:
@@ -250,13 +253,12 @@ def _recognized_daily(path: Path, identifier: str) -> bool:
 
 
 def _validate_database(path: Path) -> dict[UUID, str]:
+
     def schema(db):
         return db.execute(
             "SELECT name,type,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' ORDER BY name"
         ).fetchall()
 
-    # This archive format was introduced with schema v9. Validate against the
-    # application's own schema before opening any data through TaskStore.
     with TaskStore(Path(":memory:")) as reference, closing(_sqlite(path, "ro")) as db:
         version = db.execute("PRAGMA user_version").fetchone()[0]
         expected = [tuple(row) for row in schema(reference._db)]
@@ -311,8 +313,8 @@ def _validate_database(path: Path) -> dict[UUID, str]:
             or version
             not in (9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, SCHEMA_VERSION)
             or schema(db) != expected
-            or db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]
-            or db.execute("PRAGMA foreign_key_check").fetchone() is not None
+            or (db.execute("PRAGMA integrity_check").fetchall() != [("ok",)])
+            or (db.execute("PRAGMA foreign_key_check").fetchone() is not None)
         ):
             raise ValueError("База в резервной копии повреждена или несовместима")
         files = _files(db)
@@ -348,7 +350,7 @@ def _read_archive(source: Path, staging: Path, expected: str | None = None) -> t
                 if _transfer(origin, dest) != hashes[DATABASE]:
                     raise ValueError("Контрольная сумма базы не совпадает")
             files = _validate_database(staging / DATABASE)
-            sanitize_sync_backup(staging / DATABASE)
+            sanitize_legacy_metadata(staging / DATABASE)
             has_garden = record["format"] == PAIR_FORMAT
             if has_garden:
                 with archive.open(GARDEN) as origin, (staging / GARDEN).open("xb") as dest:
@@ -373,7 +375,7 @@ def _read_archive(source: Path, staging: Path, expected: str | None = None) -> t
                             os.fsync(dest.fileno())
                     if actual != hashes[name]:
                         raise ValueError("Контрольная сумма вложения не совпадает")
-            return {"created": record["created"], "token": token, "garden": has_garden}, files
+            return ({"created": record["created"], "token": token, "garden": has_garden}, files)
     except (BadZipFile, KeyError, TypeError, RuntimeError, sqlite3.Error) as error:
         raise ValueError("Резервная копия повреждена или не поддерживается") from error
 
@@ -398,7 +400,7 @@ def restore_backup(profile: Path, source: Path, token: str):
 
 
 def _restore_legacy(profile: Path, source: Path, token: str):
-    """Publish new files first, then atomically replace SQLite through its backup API."""
+    "Publish new files first, then atomically replace SQLite through its backup API."
     with TemporaryDirectory(dir=profile, prefix=".restore-") as directory:
         staging = Path(directory)
         _, files = _read_archive(source, staging, token)
@@ -413,9 +415,11 @@ def _restore_legacy(profile: Path, source: Path, token: str):
                 old_files = _files(current)
                 old_files.update(
                     dict(
-                        (UUID(identifier), suffix)
-                        for identifier, suffix in current.execute(
-                            "SELECT id,suffix FROM attachment_cleanup"
+                        (
+                            (UUID(identifier), suffix)
+                            for identifier, suffix in current.execute(
+                                "SELECT id,suffix FROM attachment_cleanup"
+                            )
                         )
                     )
                 )
@@ -432,7 +436,7 @@ def _restore_legacy(profile: Path, source: Path, token: str):
                     original = managed_attachment_path(staging, identifier, suffix)
                     destination = managed_attachment_path(profile, fresh, suffix)
                     destination.parent.parent.mkdir(exist_ok=True)
-                    destination.parent.mkdir(mode=0o700)
+                    destination.parent.mkdir(mode=448)
                     installed.append(destination)
                     os.replace(original, destination)
                     _sync_directory(destination.parent)

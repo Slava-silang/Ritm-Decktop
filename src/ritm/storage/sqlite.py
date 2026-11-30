@@ -1,4 +1,4 @@
-"""SQLite с версионированной схемой. Каждый экземпляр используется только в создавшем его потоке."""
+"SQLite с версионированной схемой. Каждый экземпляр используется только в создавшем его потоке."
 
 import hashlib
 import json
@@ -15,25 +15,24 @@ from ritm.domain.focus import FocusSession
 from ritm.domain.pomodoro import Pomodoro
 from ritm.domain.sources import SourceLink, SourceRef
 from ritm.domain.tasks import Category, ChecklistItem, Subtask, Task
-from ritm.integrations.sync_codec import BlockRecord
 from ritm.storage.attachments import Attachment
 from ritm.storage.calendar_archive import CALENDAR_ARCHIVE_SCHEMA, CalendarArchiveMixin
 from ritm.storage.codec import decode_task, encode_task
+from ritm.storage.database_compat import (
+    BLOCK_CAPTURE_SCHEMA,
+    CAPTURE_SCHEMA,
+    INBOUND_SCHEMA,
+    LIFECYCLE_SCHEMA,
+    OUTBOX_SCHEMA,
+    PREPARED_SCHEMA,
+    REGULAR_CAPTURE_SCHEMA,
+    SNAPSHOT_SCHEMA,
+    SYNC_SCHEMA,
+    migrate_legacy_capture,
+)
 from ritm.storage.garden_source import GardenSourceMixin, create_source
 from ritm.storage.profile_guard import connect_profile
 from ritm.storage.recurrence import RECURRENCE_SCHEMA, RecurrenceMixin
-from ritm.storage.sync_block_capture import BLOCK_CAPTURE_SCHEMA
-from ritm.storage.sync_capture import CAPTURE_SCHEMA, SyncCaptureMixin
-from ritm.storage.sync_inbound import INBOUND_SCHEMA, SyncInboundMixin
-from ritm.storage.sync_intents import SYNC_SCHEMA, SyncIntentMixin
-from ritm.storage.sync_lifecycle import LIFECYCLE_SCHEMA, SyncLifecycleMixin
-from ritm.storage.sync_merge import SyncMergeMixin
-from ritm.storage.sync_outbox import OUTBOX_SCHEMA, SyncOutboxMixin
-from ritm.storage.sync_prepare_loop import SyncPrepareLoopMixin
-from ritm.storage.sync_prepared import PREPARED_SCHEMA, SyncPreparedMixin
-from ritm.storage.sync_regular_capture import REGULAR_CAPTURE_SCHEMA, migrate_regular_capture
-from ritm.storage.sync_snapshot import SNAPSHOT_SCHEMA, SyncSnapshotMixin
-from ritm.storage.sync_source import SyncSourceMixin
 
 APPLICATION_ID = 0x5249544D
 SCHEMA_VERSION = 25
@@ -80,8 +79,6 @@ SCHEMA = (
        WHEN NEW.kind!=OLD.kind OR NEW.parent_id IS NOT OLD.parent_id
        BEGIN SELECT RAISE(ABORT,'node identity is immutable'); END""",
 )
-
-
 TRASH_SCHEMA = """CREATE TABLE trash (
     id TEXT PRIMARY KEY NOT NULL,
     task_id TEXT NOT NULL,
@@ -92,8 +89,6 @@ TRASH_SCHEMA = """CREATE TABLE trash (
     before_json TEXT NOT NULL,
     after_json TEXT
 )"""
-
-
 CALENDAR_SCHEMA = (
     "CREATE TABLE task_identities (id TEXT PRIMARY KEY NOT NULL)",
     "INSERT INTO task_identities SELECT id FROM nodes WHERE kind=0 UNION SELECT task_id FROM trash",
@@ -108,8 +103,6 @@ CALENDAR_SCHEMA = (
     "CREATE INDEX work_blocks_task ON work_blocks(task_id,starts_us)",
     "CREATE INDEX work_blocks_time ON work_blocks(starts_us,ends_us)",
 )
-
-
 EVENT_SCHEMA = (
     """CREATE TABLE work_blocks_v4 (
         id TEXT PRIMARY KEY NOT NULL,
@@ -128,8 +121,6 @@ EVENT_SCHEMA = (
     "CREATE INDEX work_blocks_task ON work_blocks(task_id,starts_us)",
     "CREATE INDEX work_blocks_time ON work_blocks(starts_us,ends_us)",
 )
-
-
 FOCUS_SCHEMA = (
     """CREATE TABLE focus_sessions (
         id TEXT PRIMARY KEY NOT NULL,
@@ -151,14 +142,10 @@ FOCUS_SCHEMA = (
     "CREATE UNIQUE INDEX focus_one_open_interval ON focus_intervals(session_id) "
     "WHERE ends_us IS NULL",
 )
-
-
 COMPLETION_SCHEMA = """CREATE TABLE task_completion_dates (
     task_id TEXT PRIMARY KEY NOT NULL REFERENCES task_identities(id),
     completed_us INTEGER NOT NULL
 )"""
-
-
 ATTACHMENT_SCHEMA = """CREATE TABLE attachments (
     id TEXT PRIMARY KEY NOT NULL,
     task_id TEXT NOT NULL REFERENCES task_identities(id),
@@ -167,7 +154,6 @@ ATTACHMENT_SCHEMA = """CREATE TABLE attachments (
     suffix TEXT NOT NULL,
     size INTEGER NOT NULL CHECK(size>=0)
 )"""
-
 MATERIAL_SCHEMA = (
     """CREATE TABLE materials (
         id TEXT PRIMARY KEY NOT NULL,
@@ -182,18 +168,15 @@ MATERIAL_SCHEMA = (
         PRIMARY KEY(task_id,node_id,material_id)
     )""",
 )
-
 CLEANUP_SCHEMA = """CREATE TABLE attachment_cleanup (
     id TEXT PRIMARY KEY NOT NULL,
     suffix TEXT NOT NULL
 )"""
-
 PROPOSAL_SCHEMA = """CREATE TABLE applied_proposals (
     id TEXT PRIMARY KEY NOT NULL,
     digest TEXT NOT NULL CHECK(length(digest)=64),
     task_id TEXT NOT NULL
 )"""
-
 ATTACHMENT_OWNER = """
     FROM nodes n
     LEFT JOIN nodes parent ON parent.id=n.parent_id
@@ -201,21 +184,7 @@ ATTACHMENT_OWNER = """
 """
 
 
-class TaskStore(
-    SyncMergeMixin,
-    SyncLifecycleMixin,
-    CalendarArchiveMixin,
-    SyncInboundMixin,
-    SyncPrepareLoopMixin,
-    SyncSnapshotMixin,
-    SyncPreparedMixin,
-    SyncCaptureMixin,
-    SyncOutboxMixin,
-    SyncSourceMixin,
-    SyncIntentMixin,
-    RecurrenceMixin,
-    GardenSourceMixin,
-):
+class TaskStore(CalendarArchiveMixin, RecurrenceMixin, GardenSourceMixin):
     def __init__(self, path: Path, *, clock: Callable[[], datetime] | None = None):
         self._clock = clock or (lambda: datetime.now(UTC))
         path = Path(path)
@@ -281,7 +250,7 @@ class TaskStore(
                     for statement in REGULAR_CAPTURE_SCHEMA:
                         self._db.execute(statement)
                 elif version < 19:
-                    migrate_regular_capture(self._db)
+                    migrate_legacy_capture(self._db)
                 if version < 20:
                     for statement in PREPARED_SCHEMA:
                         self._db.execute(statement)
@@ -297,17 +266,6 @@ class TaskStore(
                 if version < 25:
                     for statement in LIFECYCLE_SCHEMA:
                         self._db.execute(statement)
-                    for row in self._db.execute("SELECT id FROM nodes WHERE kind=0").fetchall():
-                        self._remember_completion_claims(self.get_task(UUID(row[0])))
-                    for row in self._db.execute("SELECT before_json FROM trash").fetchall():
-                        self._remember_completion_claims(decode_task(row[0]))
-                    applied = self._read_sync_applied_snapshot()
-                    if applied is not None:
-                        self._remember_incoming_versions(applied)
-                        self._db.execute(
-                            "INSERT INTO sync_inbound_clock VALUES (1,?)",
-                            (instant_us(self._clock()),),
-                        )
                 if version < 24:
                     for statement in CALENDAR_ARCHIVE_SCHEMA:
                         self._db.execute(statement)
@@ -380,15 +338,14 @@ class TaskStore(
             self._write_category(category)
 
     def _write_category(self, category: Category):
-        before = self._db.execute(
-            "SELECT title FROM categories WHERE id=?", (str(category.id),)
-        ).fetchone()
+        self._db.execute("SELECT title FROM categories WHERE id=?", (str(category.id),)).fetchone()
         self._db.execute(
-            "INSERT INTO categories VALUES (?,?) "
-            "ON CONFLICT(id) DO UPDATE SET title=excluded.title",
+            (
+                "INSERT INTO categories VALUES (?,?) ON CONFLICT(id) DO "
+                "UPDATE SET title=excluded.title"
+            ),
             (str(category.id), category.title),
         )
-        self._capture_category_write(category, before[0] if before else None)
 
     def list_categories(self) -> tuple[Category, ...]:
         return tuple(
@@ -426,7 +383,7 @@ class TaskStore(
         """Проверка снимка, запись дерева, ссылки и квитанция — одна транзакция."""
         if material_ids:
             digest = hashlib.sha256(
-                (digest + "|" + ",".join(sorted(str(i) for i in set(material_ids)))).encode()
+                (digest + "|" + ",".join(sorted((str(i) for i in set(material_ids))))).encode()
             ).hexdigest()
         with self._db:
             self._db.execute("BEGIN IMMEDIATE")
@@ -541,8 +498,11 @@ class TaskStore(
                 self._write_work_block(block, before=draft.before)
             revision = current_link.revision + 1 if current_link else 1
             self._db.execute(
-                "INSERT INTO source_links VALUES (?,?,?,?,?,?) ON CONFLICT(key) DO UPDATE SET "
-                "fingerprint=excluded.fingerprint,url=excluded.url,revision=excluded.revision",
+                (
+                    "INSERT INTO source_links VALUES (?,?,?,?,?,?) ON CONFLI"
+                    "CT(key) DO UPDATE SET fingerprint=excluded.fingerprint,"
+                    "url=excluded.url,revision=excluded.revision"
+                ),
                 (
                     draft.source.key,
                     draft.source.fingerprint,
@@ -625,10 +585,8 @@ class TaskStore(
             ).fetchone()
         ):
             raise ValueError("У регулярной задачи нет дедлайна")
-        capture = self._sync_capture_active()
         garden_subscribed = self._garden_subscribed()
-        before = self.get_task(task.id) if garden_subscribed or capture else None
-        regular_before = self._regular_source_record(before) if capture else None
+        before = self.get_task(task.id) if garden_subscribed or False else None
         task_id = str(task.id)
         previous = self._db.execute(
             "SELECT completed FROM nodes WHERE id=? AND kind=0", (task_id,)
@@ -638,20 +596,23 @@ class TaskStore(
         microseconds = (
             None
             if duration is None
-            else ((duration.days * 86400 + duration.seconds) * 1_000_000 + duration.microseconds)
+            else (duration.days * 86400 + duration.seconds) * 1000000 + duration.microseconds
         )
         if microseconds is not None and microseconds > 2**63 - 1:
             raise ValueError("Длительность превышает диапазон SQLite")
         result = self._db.execute(
-            """INSERT INTO nodes
-               (id,parent_id,position,kind,title,completed,description,category_id,
-                difficulty,expected_us,deadline,weight)
-               VALUES (?,NULL,0,0,?,?,?,?,?,?,?,NULL)
-               ON CONFLICT(id) DO UPDATE SET title=excluded.title,
-                completed=excluded.completed,description=excluded.description,
-                category_id=excluded.category_id,difficulty=excluded.difficulty,
-                expected_us=excluded.expected_us,deadline=excluded.deadline
-               WHERE nodes.kind=0""",
+            (
+                "INSERT INTO nodes\n               (id,parent_id,position"
+                ",kind,title,completed,description,category_id,\n        "
+                "        difficulty,expected_us,deadline,weight)\n       "
+                "        VALUES (?,NULL,0,0,?,?,?,?,?,?,?,NULL)\n        "
+                "       ON CONFLICT(id) DO UPDATE SET title=excluded.tit"
+                "le,\n                completed=excluded.completed,descri"
+                "ption=excluded.description,\n                category_id"
+                "=excluded.category_id,difficulty=excluded.difficulty,\n "
+                "               expected_us=excluded.expected_us,deadlin"
+                "e=excluded.deadline\n               WHERE nodes.kind=0"
+            ),
             (
                 str(task.id),
                 task.title,
@@ -669,8 +630,11 @@ class TaskStore(
             self._db.execute("DELETE FROM task_completion_dates WHERE task_id=?", (task_id,))
         elif not restore_root and (previous is None or not previous["completed"]):
             self._db.execute(
-                """INSERT INTO task_completion_dates VALUES (?,?)
-                   ON CONFLICT(task_id) DO UPDATE SET completed_us=excluded.completed_us""",
+                (
+                    "INSERT INTO task_completion_dates VALUES (?,?)\n        "
+                    "           ON CONFLICT(task_id) DO UPDATE SET completed"
+                    "_us=excluded.completed_us"
+                ),
                 (task_id, instant_us(self._clock())),
             )
         self._db.execute("DELETE FROM nodes WHERE parent_id=?", (task_id,))
@@ -678,8 +642,6 @@ class TaskStore(
             self._save_child(child, task.id, position, 1, child.weight)
             for item_position, item in enumerate(child.items):
                 self._save_child(item, child.id, item_position, 2, None)
-        if not restore_event:
-            self._remember_completion_claims(task)
         if garden_subscribed and before != task:
             self._garden_event(
                 "task",
@@ -692,15 +654,12 @@ class TaskStore(
                 self._clock(),
             )
 
-        if capture:
-            self._capture_task_write(
-                before, task, restored=restore_root or restore_event, regular_before=regular_before
-            )
-
     def _save_child(self, child, parent_id, position, kind, weight):
         self._db.execute(
-            """INSERT INTO nodes (id,parent_id,position,kind,title,completed,weight)
-               VALUES (?,?,?,?,?,?,?)""",
+            (
+                "INSERT INTO nodes (id,parent_id,position,kind,title,com"
+                "pleted,weight)\n               VALUES (?,?,?,?,?,?,?)"
+            ),
             (
                 str(child.id),
                 str(parent_id),
@@ -713,12 +672,14 @@ class TaskStore(
         )
 
     def get_task(self, identifier: UUID) -> Task | None:
-        # One statement reads the whole tree from a consistent SQLite snapshot.
         rows = self._db.execute(
-            """WITH RECURSIVE tree AS (
-                   SELECT * FROM nodes WHERE id=? AND kind=0
-                   UNION ALL SELECT n.* FROM nodes n JOIN tree t ON n.parent_id=t.id)
-                   SELECT * FROM tree ORDER BY position""",
+            (
+                "WITH RECURSIVE tree AS (\n                   SELECT * FR"
+                "OM nodes WHERE id=? AND kind=0\n                   UNION"
+                " ALL SELECT n.* FROM nodes n JOIN tree t ON n.parent_id"
+                "=t.id)\n                   SELECT * FROM tree ORDER BY p"
+                "osition"
+            ),
             (str(identifier),),
         ).fetchall()
         if not rows:
@@ -761,9 +722,9 @@ class TaskStore(
             identifiers = [
                 UUID(row[0])
                 for row in self._db.execute(
-                    "SELECT id FROM nodes WHERE kind=0 AND id NOT IN "
-                    "(SELECT task_id FROM recurrence_occurrences "
-                    "WHERE state IN ('waiting','skipped')) ORDER BY rowid"
+                    "SELECT id FROM nodes WHERE kind=0 AND id NOT IN (SELECT"
+                    " task_id FROM recurrence_occurrences WHERE state IN ('w"
+                    "aiting','skipped')) ORDER BY rowid"
                 )
             ]
             return tuple(self.get_task(identifier) for identifier in identifiers)
@@ -816,19 +777,17 @@ class TaskStore(
             ),
         )
         if after is None:
-            self._capture_task_delete(before)
-            self._capture_task_blocks(before)
             self._archive_linked_work_blocks(task_id, deleted_at)
-            # Restoring a deleted current template must not revive its series membership.
             self._db.execute(
-                "DELETE FROM recurrence_occurrences WHERE task_id=? AND EXISTS "
-                "(SELECT 1 FROM recurrence_rules WHERE task_id=?)",
+                (
+                    "DELETE FROM recurrence_occurrences WHERE task_id=? AND "
+                    "EXISTS (SELECT 1 FROM recurrence_rules WHERE task_id=?)"
+                ),
                 (str(task_id), str(task_id)),
             )
             self._db.execute("DELETE FROM recurrence_rules WHERE task_id=?", (str(task_id),))
             self._db.execute(
-                "UPDATE recurrence_occurrences SET state='active' WHERE task_id=?",
-                (str(task_id),),
+                "UPDATE recurrence_occurrences SET state='active' WHERE task_id=?", (str(task_id),)
             )
             self._db.execute("DELETE FROM nodes WHERE id=?", (str(task_id),))
             self._garden_event(
@@ -851,8 +810,8 @@ class TaskStore(
         return tuple(
             dict(row)
             for row in self._db.execute(
-                "SELECT id,task_id,node_id,title,kind,deleted_at FROM trash "
-                "ORDER BY deleted_at DESC,id"
+                "SELECT id,task_id,node_id,title,kind,deleted_at FROM tr"
+                "ash ORDER BY deleted_at DESC,id"
             )
         )
 
@@ -877,7 +836,7 @@ class TaskStore(
                 if entry["task_id"] in roots:
                     raise ValueError("Выберите также отдельно удалённые пункты этой задачи")
                 if entry["kind"] == 2 and any(
-                    task_id == entry["task_id"] for task_id, _ in branches
+                    (task_id == entry["task_id"] for task_id, _ in branches)
                 ):
                     before = decode_task(entry["before_json"])
                     if any(
@@ -886,7 +845,6 @@ class TaskStore(
                         for step in before.subtasks
                     ):
                         raise ValueError("Выберите также отдельно удалённые пункты этой подзадачи")
-
             for task_id in roots:
                 self._require_archived_node(task_id)
                 if self._db.execute(
@@ -894,10 +852,9 @@ class TaskStore(
                     (task_id,),
                 ).fetchone():
                     raise ValueError("Сначала завершите или восстановите фокус-сессию этой задачи")
-
             for key in selected:
                 entry = entries[key]
-                task_id, node_id = entry["task_id"], entry["node_id"]
+                task_id, node_id = (entry["task_id"], entry["node_id"])
                 if task_id in roots:
                     continue
                 node_ids = [node_id]
@@ -908,7 +865,6 @@ class TaskStore(
                 for archived_id in node_ids:
                     self._require_archived_node(archived_id)
                     self._purge_attachment_rows(task_id, archived_id)
-
             for task_id in roots:
                 self._purge_attachment_rows(task_id)
                 self._db.execute("DELETE FROM work_blocks WHERE task_id=?", (task_id,))
@@ -979,10 +935,8 @@ class TaskStore(
             self._write_task(
                 restored, restore_root=current is None and entry["kind"] == 0, restore_event=True
             )
-            self._remember_completion_claims(restored)
             if current is None and entry["kind"] == 0:
                 self._restore_linked_work_blocks(restored.id)
-                self._capture_task_blocks(restored, restored=True)
             self._db.execute("DELETE FROM trash WHERE id=?", (str(identifier),))
             return restored
 
@@ -995,7 +949,7 @@ class TaskStore(
     ) -> tuple[WorkBlock, ...]:
         start = instant_us(window_start) if window_start is not None else None
         end = instant_us(window_end) if window_end is not None else None
-        if start is not None and end is not None and end <= start:
+        if start is not None and end is not None and (end <= start):
             raise ValueError("Конец периода должен быть позже начала")
         conditions = [
             "(b.task_id IS NULL OR n.kind=0 OR o.block_id IS NOT NULL)",
@@ -1012,9 +966,12 @@ class TaskStore(
             conditions.append("b.starts_us<?")
             parameters.append(end)
         rows = self._db.execute(
-            "SELECT b.* FROM work_blocks b LEFT JOIN nodes n ON n.id=b.task_id "
-            "LEFT JOIN work_block_archive a ON a.block_id=b.id "
-            "LEFT JOIN calendar_orphans o ON o.block_id=b.id WHERE "
+            (
+                "SELECT b.* FROM work_blocks b LEFT JOIN nodes n ON n.id"
+                "=b.task_id LEFT JOIN work_block_archive a ON a.block_id"
+                "=b.id LEFT JOIN calendar_orphans o ON o.block_id=b.id W"
+                "HERE "
+            )
             + " AND ".join(conditions)
             + " ORDER BY b.starts_us,b.id",
             parameters,
@@ -1033,11 +990,13 @@ class TaskStore(
 
     def get_work_block(self, identifier: UUID) -> WorkBlock | None:
         row = self._db.execute(
-            "SELECT b.* FROM work_blocks b LEFT JOIN nodes n ON n.id=b.task_id "
-            "LEFT JOIN work_block_archive a ON a.block_id=b.id "
-            "LEFT JOIN calendar_orphans o ON o.block_id=b.id "
-            "WHERE b.id=? AND (b.task_id IS NULL OR n.kind=0 OR o.block_id IS NOT NULL) "
-            "AND a.block_id IS NULL",
+            (
+                "SELECT b.* FROM work_blocks b LEFT JOIN nodes n ON n.id"
+                "=b.task_id LEFT JOIN work_block_archive a ON a.block_id"
+                "=b.id LEFT JOIN calendar_orphans o ON o.block_id=b.id W"
+                "HERE b.id=? AND (b.task_id IS NULL OR n.kind=0 OR o.blo"
+                "ck_id IS NOT NULL) AND a.block_id IS NULL"
+            ),
             (str(identifier),),
         ).fetchone()
         return self._read_work_block(row) if row is not None else None
@@ -1047,7 +1006,7 @@ class TaskStore(
         if block.task_id is not None and task is None:
             raise KeyError(block.task_id)
         nearby = self.list_work_blocks(window_start=block.starts_at, window_end=block.ends_at)
-        return task, nearby
+        return (task, nearby)
 
     def _write_work_block(self, block: WorkBlock, *, before: WorkBlock | None = None):
         """One owning write path for manual, schedule and mail event proposals."""
@@ -1077,10 +1036,6 @@ class TaskStore(
                 ),
             )
 
-        self._capture_block_change(
-            BlockRecord(block=before) if before else None, BlockRecord(block=block)
-        )
-
     def create_work_block(self, block: WorkBlock) -> tuple[Task | None, tuple[WorkBlock, ...]]:
         with self._db:
             self._db.execute("BEGIN IMMEDIATE")
@@ -1104,6 +1059,19 @@ class TaskStore(
             self._write_work_block(block, before=current)
             return self._block_context(block)
 
+    def delete_calendar_event(self, expected: WorkBlock) -> None:
+        """Delete only an unchanged standalone event atomically."""
+        with self._db:
+            self._db.execute("BEGIN IMMEDIATE")
+            current = self.get_work_block(expected.id)
+            if current is None:
+                raise KeyError(expected.id)
+            if current != expected:
+                raise ValueError("Событие уже изменилось. Обновите календарь и повторите действие")
+            if current.task_id is not None:
+                raise ValueError("Удалять здесь можно только самостоятельное событие")
+            self._db.execute("DELETE FROM work_blocks WHERE id=?", (str(current.id),))
+
     def work_block_context(
         self, identifier: UUID
     ) -> tuple[Task | None, WorkBlock, tuple[WorkBlock, ...]]:
@@ -1113,7 +1081,7 @@ class TaskStore(
             if block is None:
                 raise KeyError(identifier)
             task, nearby = self._block_context(block)
-            return task, block, nearby
+            return (task, block, nearby)
 
     def active_focus(self):
         return next((s for s in self.list_focus_sessions() if s.finished_us is None), None)
@@ -1133,8 +1101,10 @@ class TaskStore(
     def _save_pomodoro(self, state):
         state = replace(state, revision=state.revision + 1)
         self._db.execute(
-            "INSERT INTO pomodoro VALUES (1,?) ON CONFLICT(id) "
-            "DO UPDATE SET payload=excluded.payload",
+            (
+                "INSERT INTO pomodoro VALUES (1,?) ON CONFLICT(id) DO UP"
+                "DATE SET payload=excluded.payload"
+            ),
             (json.dumps(state.to_dict()),),
         )
 
@@ -1178,7 +1148,7 @@ class TaskStore(
                     state.phase in ("short", "long") and elapsed < state.target_us
                 ):
                     raise ValueError("Перерыв ещё не завершён")
-                if active and not replace_current:
+                if active and (not replace_current):
                     raise ValueError("Подтвердите завершение текущей сессии")
                 self._change_focus("start", now, expected, task_id=task_id)
                 after = self.active_focus()
@@ -1221,10 +1191,12 @@ class TaskStore(
 
     def list_focus_sessions(self) -> tuple[FocusSession, ...]:
         rows = self._db.execute(
-            """SELECT s.*, MAX(CASE WHEN i.ends_us IS NULL THEN i.starts_us END) AS running,
-                      COALESCE(SUM(i.ends_us-i.starts_us),0) AS worked
-               FROM focus_sessions s LEFT JOIN focus_intervals i ON i.session_id=s.id
-               GROUP BY s.id ORDER BY s.started_us DESC, s.rowid DESC"""
+            "SELECT s.*, MAX(CASE WHEN i.ends_us IS NULL THEN i.star"
+            "ts_us END) AS running,\n                      COALESCE(S"
+            "UM(i.ends_us-i.starts_us),0) AS worked\n               F"
+            "ROM focus_sessions s LEFT JOIN focus_intervals i ON i.s"
+            "ession_id=s.id\n               GROUP BY s.id ORDER BY s."
+            "started_us DESC, s.rowid DESC"
         )
         return tuple(
             FocusSession(
@@ -1271,7 +1243,6 @@ class TaskStore(
                 old = next(
                     (s for s in self.list_focus_sessions() if before and s.id == before.id), None
                 )
-                # A recovery uses the explicitly confirmed end, never the current wall clock.
                 worked = old.elapsed(instant_us(now)) if old else 0
                 elapsed = state.elapsed_us
                 if old and str(old.id) == state.session_id:
@@ -1297,7 +1268,7 @@ class TaskStore(
         if action == "start":
             if task_id is None or self.get_task(task_id) is None:
                 raise KeyError(task_id)
-            if target_us is not None and not 0 < target_us <= 2**63 - 1:
+            if target_us is not None and (not 0 < target_us <= 2**63 - 1):
                 raise ValueError("Укажите положительную длительность")
             if active:
                 self._finish_focus(active, now_us)
@@ -1320,7 +1291,7 @@ class TaskStore(
                 (identifier,),
             ).fetchone()[0]
             end = last_known if recovered_end is None else instant_us(recovered_end)
-            if recovered_end is not None and not last_known <= end <= now_us:
+            if recovered_end is not None and (not last_known <= end <= now_us):
                 raise ValueError(
                     "Окончание должно быть между последней отметкой и текущим временем"
                 )
@@ -1333,9 +1304,11 @@ class TaskStore(
             self._close_focus_interval(identifier, now_us)
         elif action == "resume" and active.running_since_us is None:
             self._db.execute(
-                """INSERT INTO focus_intervals
-                   SELECT ?,MAX(position)+1,MAX(?,MAX(ends_us)),NULL
-                   FROM focus_intervals WHERE session_id=?""",
+                (
+                    "INSERT INTO focus_intervals\n                   SELECT ?"
+                    ",MAX(position)+1,MAX(?,MAX(ends_us)),NULL\n             "
+                    "      FROM focus_intervals WHERE session_id=?"
+                ),
                 (identifier, now_us, identifier),
             )
         elif action == "overtime" and active.target_reached(now_us):
@@ -1347,8 +1320,10 @@ class TaskStore(
 
     def _close_focus_interval(self, identifier: str, now_us: int):
         self._db.execute(
-            """UPDATE focus_intervals SET ends_us=MAX(starts_us,?)
-               WHERE session_id=? AND ends_us IS NULL""",
+            (
+                "UPDATE focus_intervals SET ends_us=MAX(starts_us,?)\n   "
+                "            WHERE session_id=? AND ends_us IS NULL"
+            ),
             (now_us, identifier),
         )
 
@@ -1356,9 +1331,12 @@ class TaskStore(
         identifier = str(session.id)
         self._close_focus_interval(identifier, now_us)
         self._db.execute(
-            """UPDATE focus_sessions SET finished_us=MAX(?,(
-                   SELECT MAX(ends_us) FROM focus_intervals WHERE session_id=?
-               )), revision=revision+1 WHERE id=?""",
+            (
+                "UPDATE focus_sessions SET finished_us=MAX(?,(\n         "
+                "          SELECT MAX(ends_us) FROM focus_intervals WHER"
+                "E session_id=?\n               )), revision=revision+1 W"
+                "HERE id=?"
+            ),
             (now_us, identifier, identifier),
         )
         self._garden_focus_event(identifier, from_instant_us(now_us))
@@ -1366,9 +1344,10 @@ class TaskStore(
     def list_finished_focus_intervals(self) -> dict[UUID, list[tuple[int, int]]]:
         result = {}
         rows = self._db.execute(
-            """SELECT i.session_id,i.starts_us,i.ends_us FROM focus_intervals i
-               JOIN focus_sessions s ON s.id=i.session_id
-               WHERE s.finished_us IS NOT NULL ORDER BY i.session_id,i.position"""
+            "SELECT i.session_id,i.starts_us,i.ends_us FROM focus_in"
+            "tervals i\n               JOIN focus_sessions s ON s.id="
+            "i.session_id\n               WHERE s.finished_us IS NOT "
+            "NULL ORDER BY i.session_id,i.position"
         )
         for row in rows:
             result.setdefault(UUID(row["session_id"]), []).append(
@@ -1377,7 +1356,7 @@ class TaskStore(
         return result
 
     def add_focus_record(self, task_id: UUID, start: datetime, end: datetime, now: datetime):
-        start_us, end_us = instant_us(start), instant_us(end)
+        start_us, end_us = (instant_us(start), instant_us(end))
         if not start_us < end_us <= instant_us(now):
             raise ValueError("Окончание должно быть позже начала и не в будущем")
         with self._db:
@@ -1400,9 +1379,11 @@ class TaskStore(
         with self._db:
             self._db.execute("BEGIN IMMEDIATE")
             session = self._db.execute(
-                """SELECT s.finished_us,s.revision FROM focus_sessions s
-                   JOIN nodes n ON n.id=s.task_id AND n.kind=0
-                   WHERE s.id=?""",
+                (
+                    "SELECT s.finished_us,s.revision FROM focus_sessions s\n "
+                    "                  JOIN nodes n ON n.id=s.task_id AND n."
+                    "kind=0\n                   WHERE s.id=?"
+                ),
                 (str(identifier),),
             ).fetchone()
             if session is None or session["finished_us"] is None or session["revision"] != revision:
@@ -1488,22 +1469,30 @@ class TaskStore(
 
     def list_attachments(self, identifier: UUID | None = None) -> tuple[Attachment, ...]:
         direct = (
-            "SELECT a.*" + ATTACHMENT_OWNER + " JOIN attachments a ON a.node_id=n.id "
-            "AND a.task_id=COALESCE(grandparent.id,parent.id,n.id)"
+            "SELECT a.*"
+            + ATTACHMENT_OWNER
+            + (
+                " JOIN attachments a ON a.node_id=n.id AND a.task_id=COA"
+                "LESCE(grandparent.id,parent.id,n.id)"
+            )
         )
         linked = (
             "SELECT a.id,l.task_id,l.node_id,a.name,a.suffix,a.size"
             + ATTACHMENT_OWNER
-            + " JOIN material_links l ON l.node_id=n.id "
-            "AND l.task_id=COALESCE(grandparent.id,parent.id,n.id)"
-            " JOIN materials a ON a.id=l.material_id"
+            + (
+                " JOIN material_links l ON l.node_id=n.id AND l.task_id="
+                "COALESCE(grandparent.id,parent.id,n.id) JOIN materials "
+                "a ON a.id=l.material_id"
+            )
         )
         where = " WHERE a.id=?" if identifier is not None else ""
         values = (str(identifier),) if identifier is not None else ()
         return tuple(
-            self._read_attachment(row)
-            for query, order in ((direct, "a.rowid"), (linked, "l.rowid"))
-            for row in self._db.execute(query + where + " ORDER BY " + order, values)
+            (
+                self._read_attachment(row)
+                for query, order in ((direct, "a.rowid"), (linked, "l.rowid"))
+                for row in self._db.execute(query + where + " ORDER BY " + order, values)
+            )
         )
 
     @staticmethod

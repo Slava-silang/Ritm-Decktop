@@ -1,6 +1,7 @@
-"""Local calendar archive survives sync disconnect and backup; rows are not erased."""
+"""Local calendar archive and titles retained from existing desktop profiles."""
 
 from datetime import UTC
+from uuid import UUID
 
 from ritm.domain.calendar import instant_us
 
@@ -17,6 +18,17 @@ CALENDAR_ARCHIVE_SCHEMA = (
 
 
 class CalendarArchiveMixin:
+    def list_orphan_calendar_titles(self):
+        """Display titles already retained in historical local profiles."""
+        return {
+            UUID(row[0]): row[1]
+            for row in self._db.execute(
+                "SELECT o.block_id,o.title FROM calendar_orphans o "
+                "JOIN work_blocks b ON b.id=o.block_id "
+                "LEFT JOIN nodes n ON n.id=b.task_id WHERE n.id IS NULL"
+            )
+        }
+
     def _stored_work_block(self, identifier):
         row = self._db.execute(
             "SELECT * FROM work_blocks WHERE id=?", (str(identifier),)
